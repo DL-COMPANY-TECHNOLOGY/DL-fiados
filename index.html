@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DL FIADOS · Cobra lo que te deben</title>
+<meta name="description" content="DL FIADOS: anota los fiados de tus clientes, cobra por WhatsApp con un toque y sabe quién es buen pagador. Una app de DL COMPANY -TECHNOLOGY-.">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DL FIADOS">
+<meta property="og:title" content="DL FIADOS · Cobra lo que te deben">
+<meta property="og:description" content="Recupera tu plata: anota los fiados, cobra por WhatsApp con un toque y sabe a quién no volverle a fiar.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#ffffff;--ink:#0f2419;--mid:#4d6157;--low:#7b8d84;--line:#e2e8f0;--soft:#eff6ff;--green:#16a34a;--teal:#1d4ed8;--amber:#f59e0b;--red:#dc2626;--orange:#ea580c;--shadow:0 6px 20px rgba(15,36,25,.07);--in:#f6f8fc}
+body.dark{--bg:#070b14;--card:#0f1626;--ink:#eef2ff;--mid:#a5b4cc;--low:#71809a;--line:#1e293b;--soft:#132042;--shadow:0 6px 20px rgba(0,0,0,.35);--in:#0b1220}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.45;padding-bottom:calc(78px + env(safe-area-inset-bottom));transition:background .25s}
+button,input,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* Encabezado */
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#2563eb,#0e7490);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 4px 18px rgba(29,78,216,.25)}
+.topin{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.topin img{width:38px;height:38px;border-radius:11px;background:#fff2}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:16px;font-weight:900;letter-spacing:.6px;line-height:1.1}
+.brand small{display:block;font-size:11.5px;opacity:.88;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpill{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.hpill.ic{padding:6px 9px}
+.sync{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:middle}
+main{max-width:620px;margin:0 auto;padding:14px 14px 6px}
+/* Tarjetas */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card h3 .more{margin-left:auto;font-size:12px;color:var(--teal);font-weight:800;background:none;border:0;cursor:pointer;padding:0}
+body.dark .card h3 .more{color:#93c5fd}
+.hello{margin:2px 2px 12px}
+.hello h2{margin:0;font-size:21px;font-weight:900}
+.hello p{margin:2px 0 0;color:var(--mid);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);cursor:pointer;text-align:left}
+.kpi .n{font-size:26px;font-weight:900;line-height:1}
+.kpi .t{font-size:12.5px;color:var(--mid);font-weight:800;margin-top:4px}
+.kpi.r .n{color:var(--red)} .kpi.o .n{color:var(--orange)} .kpi.g .n{color:var(--green)} .kpi.b .n{color:var(--teal)}
+body.dark .kpi.b .n{color:#93c5fd}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.qb{border:0;border-radius:16px;padding:12px 6px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:800;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qb span{font-size:24px}
+/* Botones */
+.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:900;font-size:14.5px;background:var(--teal);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:disabled{opacity:.55}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 11px;font-size:13px;border-radius:11px}
+.btn.ghost{background:var(--in);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal)}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.btn.wa{background:#22c55e}
+.btn.red{background:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Listas */
+.li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li .em{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.li .tx{flex:1;min-width:0;cursor:pointer}
+.li .tx b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx small{display:block;color:var(--mid);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--in);font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.qty .v{min-width:44px;text-align:center;font-weight:900;font-size:14px}
+.qty .v small{display:block;font-size:10.5px;color:var(--low);font-weight:800}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;margin-right:4px}
+.tag.r{background:#fee2e2;color:#b91c1c}.tag.o{background:#ffedd5;color:#c2410c}.tag.y{background:#fef3c7;color:#a16207}.tag.g{background:#dcfce7;color:#15803d}.tag.b{background:#ccfbf1;color:#0f766e}.tag.k{background:var(--in);color:var(--mid);border:1px solid var(--line)}
+.empty{text-align:center;color:var(--mid);padding:18px 8px}
+.empty .big{font-size:46px}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.in{width:100%;border:1px solid var(--line);background:var(--in);border-radius:13px;padding:11px 12px;font-size:15px;outline:none}
+.in:focus{border-color:var(--teal)}
+.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mid);margin:10px 2px 5px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hint{color:var(--mid);font-size:13.5px;margin:4px 0 10px}
+.fab{position:fixed;right:max(16px,calc(50% - 294px));bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(135deg,#2563eb,#0e7490);color:#fff;font-size:30px;font-weight:900;box-shadow:0 10px 24px rgba(29,78,216,.4);cursor:pointer}
+/* Mercado */
+.mk{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.mk:first-of-type{border-top:0}
+.ck{width:30px;height:30px;border-radius:10px;border:2px solid var(--green);background:transparent;flex:none;cursor:pointer;font-size:17px;color:#fff;font-weight:900}
+.mk.ok .ck{background:var(--green)}
+.mk.ok .tx b{text-decoration:line-through;opacity:.6}
+.mk .tx{flex:1;min-width:0;cursor:pointer}
+.mk .tx b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .tx small{color:var(--mid);font-size:12.5px}
+.mk .pr{font-weight:900;font-size:13.5px;color:var(--teal);flex:none}
+body.dark .mk .pr{color:#93c5fd}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:800;font-size:13.5px}
+.tot b{font-size:18px}
+.addrow{display:flex;gap:8px;margin-bottom:10px}
+/* Barra de planes */
+.planbar{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:18px;padding:12px 14px;margin:6px 0 14px;color:#7c2d12}
+body.dark .planbar{background:linear-gradient(135deg,#2a1a07,#2b2008);border-color:#5b4310;color:#fde68a}
+.planbar div{flex:1}.planbar b{display:block;font-weight:900}.planbar span{font-size:12.5px;opacity:.85}
+.pend{background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.okbox{background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+body.dark .pend{background:#2b2008;border-color:#5b4310;color:#fde68a}
+body.dark .okbox{background:#0f2a1f;border-color:#166534;color:#bbf7d0}
+/* Navegación inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+nav.tabs .in2{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{border:0;background:none;padding:5px 2px;border-radius:12px;font-size:11px;font-weight:800;color:var(--low);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+nav.tabs button span{font-size:21px;filter:grayscale(.6);opacity:.75}
+nav.tabs button.on{color:var(--teal);background:var(--soft)}
+body.dark nav.tabs button.on{color:#93c5fd}
+nav.tabs button.on span{filter:none;opacity:1}
+nav.tabs i{position:absolute;top:1px;right:calc(50% - 22px);background:var(--red);color:#fff;font-style:normal;font-size:10px;font-weight:900;border-radius:999px;padding:0 5px;min-width:16px;line-height:16px}
+/* Bienvenida */
+.welcome{text-align:center;padding:10px 4px}
+.welcome img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 30px rgba(29,78,216,.3);margin:8px auto 10px;display:block}
+.welcome h1{margin:0;font-size:25px;font-weight:900}
+.welcome .sub{color:var(--mid);margin:6px auto 16px;max-width:420px}
+.wsteps{display:grid;gap:8px;text-align:left;margin:0 0 16px}
+.wsteps div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700}
+.wsteps span{font-size:22px}
+/* Hoja inferior */
+.scrim{position:fixed;inset:0;background:rgba(3,10,7,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease}
+.sheet h3{margin:0 0 6px;font-size:19px;font-weight:900}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.acts{display:flex;gap:8px;margin-top:14px}.acts>*{flex:1}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.cg{border:1px solid var(--line);background:var(--in);border-radius:13px;padding:8px 4px;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;text-align:center}
+.cg span{font-size:24px}
+.cg.on{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 2px var(--green)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.plan{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--in)}
+.plan.pro{border:2px solid var(--amber);background:linear-gradient(180deg,#fffbeb,var(--in))}
+body.dark .plan.pro{background:linear-gradient(180deg,#2a1d07,var(--in))}
+.plan h5{margin:0;font-size:15px;font-weight:900}
+.plan .pr{font-size:21px;font-weight:900;margin:4px 0 6px}
+.plan .pr small{display:block;font-size:11px;color:var(--mid);font-weight:800}
+.plan ul{margin:0;padding:0;list-style:none;font-size:12.5px}
+.plan li{padding:2px 0}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:21px;font-weight:900;letter-spacing:2px;text-align:center;background:var(--soft);border:2px dashed var(--teal);border-radius:14px;padding:12px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0e7490)}
+/* Panel de administrador */
+.adm{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column}
+.adm.on{display:flex}
+.admhead{background:linear-gradient(135deg,#0b0d11,#1f2937);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 0 4px}
+.admin2{max-width:620px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:10px}
+.admin2 b{flex:1;font-size:16px;font-weight:900}
+.admhead .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e2e8f0}
+.admhead .chip.on{background:#fbbf24;border-color:#fbbf24;color:#1f2937}
+.admbody{flex:1;overflow:auto;width:100%;max-width:620px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+/* Guía */
+.tour{position:fixed;inset:0;z-index:100;display:none}
+.tour.on{display:block}
+.tblock{position:absolute;inset:0}
+.tspot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(3,12,8,.74);border:2px solid #fbbf24;transition:all .3s;pointer-events:none}
+.tspot.none{width:0;height:0;left:50%;top:40%;border:0}
+.tvoz{position:absolute;right:12px;top:12px;border:0;background:#e0ebff;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.tbar{height:3px;background:#e6efe9;border-radius:2px;margin-top:10px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#2563eb}
+.ttip{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fff;color:#0f2419;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:top .3s}
+.ttip .tstep{font-size:11px;font-weight:900;color:#1d4ed8;letter-spacing:1px;text-transform:uppercase}
+.ttip h5{margin:4px 0 6px;font-size:18px;font-weight:900}
+.ttip .big{font-size:42px;text-align:center;margin:4px 0}
+.ttip p{margin:0;font-size:14.5px;line-height:1.5;color:#3d5148}
+.tacts{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tskip{margin-right:auto;background:none;border:0;color:#7b8d84;font-weight:800;font-size:13px;cursor:pointer;padding:6px 0}
+.tb{border:0;border-radius:12px;padding:10px 14px;font-weight:900;background:#eff6ff;color:#1d4ed8;cursor:pointer}
+.tb.tn{background:#2563eb;color:#fff;margin-left:auto}
+.tdots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#d1e0d6}
+.tdots i.on{background:#2563eb;width:16px;border-radius:9px}
+/* Pie de página DL COMPANY */
+footer.dlf{background:#0b0d11!important;color:#cbd5e1!important;text-align:center!important;padding:34px 20px 30px!important;border-top:1px solid #1f2937!important;margin-top:28px!important;display:block!important}
+footer.dlf .dlf-logo{width:120px;height:120px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.6);border:1px solid #1f2937;cursor:pointer}
+footer.dlf .dlf-by{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#94a3b8;margin:0 0 10px;line-height:1.6}
+footer.dlf .dlf-by strong{color:#fff;font-weight:900;letter-spacing:1.2px;display:inline-block;white-space:nowrap}
+footer.dlf .dlf-tag{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fde68a;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.3)}
+footer.dlf .dlf-slogan{margin:4px auto 12px;max-width:520px;font-size:17px;font-weight:900;line-height:1.3;color:#fff;letter-spacing:-.2px}
+footer.dlf .dlf-slogan span{background:linear-gradient(90deg,#7dd3fc,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer.dlf .dlf-desc{font-size:12.5px;line-height:1.65;color:#94a3b8;max-width:620px;margin:0 auto 16px}
+footer.dlf .dlf-desc b{color:#e2e8f0}
+footer.dlf .dlf-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+footer.dlf .dlf-btns a,footer.dlf .dlf-btns button{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1.5px solid #38bdf8;background:rgba(56,189,248,.1);color:#38bdf8!important;font:inherit;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none!important;line-height:1;cursor:pointer}
+footer.dlf .dlf-btns a.dlf-site{border-color:#a78bfa;color:#c4b5fd!important;background:rgba(167,139,250,.1)}
+footer.dlf .dlf-social{margin:0 0 18px}
+footer.dlf .dlf-social p,footer.dlf .dlf-apps p{margin:0 0 10px;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#64748b}
+footer.dlf .dlf-social div{display:flex;justify-content:center;gap:12px}
+footer.dlf .dlf-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important}
+footer.dlf .dlf-social svg{width:19px;height:19px}
+footer.dlf .dlf-apps{max-width:620px;margin:0 auto 18px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid #1f2937}
+footer.dlf .dlf-apps div{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer.dlf .dlf-apps a{padding:7px 12px;border-radius:10px;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important;font-size:11px;font-weight:800;letter-spacing:.6px;text-decoration:none!important}
+footer.dlf .dlf-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}
+footer.dlf .dlf-legal a{color:#38bdf8!important;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:underline!important;text-underline-offset:3px}
+footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;margin:0;line-height:1.6}
+/* Propios de DL FIADOS */
+.btn.ok{background:var(--green)}
+.li .em.av{font-size:17px;font-weight:900;color:var(--teal);background:var(--soft)}
+body.dark .li .em.av{color:#93c5fd}
+.mt{font-weight:900;font-size:15px;flex:none;text-align:right}
+.mt small{display:block;font-size:11px;color:var(--low);font-weight:800}
+.mt.r{color:var(--red)}
+.hero{background:linear-gradient(135deg,#2563eb,#0e7490);color:#fff;border:0}
+.hero small{opacity:.9;font-weight:800;font-size:12.5px}
+.hero .n{font-size:32px;font-weight:900;line-height:1.1;margin:2px 0}
+.mv{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)}
+.mv:first-of-type{border-top:0}
+.mv .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none}
+.mv .ic.f{background:#fee2e2}.mv .ic.a{background:#dcfce7}
+body.dark .mv .ic.f{background:#3b1212}body.dark .mv .ic.a{background:#0f2a1f}
+.mv .tx{flex:1;min-width:0}
+.mv .tx b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .tx small{display:block;color:var(--mid);font-size:12px}
+.mv .v{font-weight:900;font-size:14px;flex:none}
+.mv .v.f{color:var(--red)}.mv .v.a{color:var(--green)}
+textarea.in{min-height:150px;resize:vertical;line-height:1.4;font-size:14px}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.acts3 .btn{flex-direction:column;padding:10px 4px;font-size:12px;gap:2px}
+.acts3 .btn span{font-size:21px}
+.cal{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900}
+.cal.g{background:#dcfce7;color:#15803d}.cal.y{background:#fef3c7;color:#a16207}.cal.r{background:#fee2e2;color:#b91c1c}.cal.n{background:var(--in);color:var(--mid);border:1px solid var(--line)}
+.lock{position:relative}
+.lock .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--card) 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;border-radius:0 0 20px 20px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <img src="icon-192.png" alt="">
+    <div class="brand"><b>DL FIADOS</b><small id="negTxt">Cobra lo que te deben</small></div>
+    <button class="hpill" id="guiaBtn" type="button" aria-label="Ver la guía">🧭 Guía</button>
+    <button class="hpill ic" id="temaBtn" type="button" aria-label="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<main id="main"><div id="view"></div>
+  <div class="planbar" id="planBar">
+    <div><b id="planBarT">Plan Gratis</b><span id="planBarS"></span></div>
+    <button class="btn gold sm" id="plansBtn" type="button">👑 Ver planes</button>
+  </div>
+</main>
+
+<footer class="dlf">
+  <img class="dlf-logo" id="dlfLogo" src="dl-company.png" alt="DL COMPANY -TECHNOLOGY-" onerror="this.style.display='none'">
+  <p class="dlf-by">Desarrollado y administrado por <strong>DL COMPANY -TECHNOLOGY-</strong></p>
+  <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
+  <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
+  <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
+  <p class="dlf-desc"><b>DL FIADOS</b> reemplaza el cuaderno de los fiados: anotas en segundos <b>lo que te deben</b> y los <b>abonos</b>, ves quién está <b>atrasado</b>, le mandas el <b>cobro por WhatsApp</b> con tu Nequi o llave Bre-B en un solo toque y la app te dice quién es <b>buen pagador</b> y a quién <b>no volverle a fiar</b>. Menos plata perdida, más plata en tu caja.</p>
+  <div class="dlf-btns">
+    <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20FIADOS.%20Necesito%20ayuda%20con%20DL%20FIADOS" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
+    <button type="button" id="fPlans">👑 Planes y precios</button>
+    <button type="button" id="fInstall" class="hidden">📲 Descargar app</button>
+    <a class="dlf-site" href="https://dl-company-technology.github.io/" target="_blank" rel="noopener">🌐 Conoce DL COMPANY</a>
+  </div>
+  <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
+  <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a><a href="https://dl-company-technology.github.io/DL---Despensa/" target="_blank" rel="noopener">DL DESPENSA</a></div></div>
+  <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
+  <p class="dlf-copy">DL FIADOS v1.0 · Cobra lo que te deben © <span id="year">2026</span></p>
+</footer>
+
+<nav class="tabs" id="tabs"><div class="in2">
+  <button type="button" data-tab="inicio" id="tabInicio"><span>🏠</span>Inicio</button>
+  <button type="button" data-tab="clientes" id="tabClientes"><span>👥</span>Clientes</button>
+  <button type="button" data-tab="cobrar" id="tabCobrar"><span>📲</span>Cobrar<i id="bCob" class="hidden"></i></button>
+  <button type="button" data-tab="reportes" id="tabReportes"><span>📊</span>Reportes</button>
+  <button type="button" data-tab="mas" id="tabMas"><span>⚙️</span>Más</button>
+</div></nav>
+<button class="fab hidden" id="fab" type="button" aria-label="Agregar cliente">＋</button>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<section class="adm" id="adm" aria-label="Panel de administrador">
+  <div class="admhead"><div class="admin2"><button class="hpill" id="admClose" type="button" aria-label="Cerrar panel">✕</button><b>🛠️ Panel DL COMPANY</b><button class="hpill hidden" id="admSalir" type="button">Salir</button></div>
+  <div class="chips" id="admTabs" style="max-width:620px;margin:8px auto 0;padding:0 14px 6px"><button class="chip" data-av="resumen">📊 Resumen</button><button class="chip" data-av="codigos">🎟️ Códigos</button><button class="chip" data-av="visitas">📈 Visitas</button></div></div>
+  <div class="admbody" id="admBody"></div>
+</section>
+<div class="tour" id="tour"><div class="tblock"></div><div class="tspot"></div><div class="ttip" role="dialog" aria-live="polite"></div></div>
+
+<script>
+"use strict";
+const CFG = {
+  SUPABASE_URL: "https://bezuvyjchyyloatnwrad.supabase.co",
+  SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
+  WHATSAPP: "573218641539",
+  PRECIO_PRO: 20000,     // Colombia (pesos, pago único)
+  PRECIO_USD: 6,         // Resto de Latinoamérica (dólares, pago único)
+  // Enlace de pago de Dodo Payments para "DL FIADOS PRO". Si está vacío, el botón abre WhatsApp.
+  DODO_LINK: "",
+  GRATIS: { clientes: 10 },
+  MAX_CEL: 3
+};
+const APP = "DL FIADOS";
+const URL_PUBLICA = "https://dl-company-technology.github.io/dl-fiados/";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const keyDe = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const hoy = () => keyDe(new Date());
+const masDias = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return keyDe(d); };
+const fmt = n => Number(n || 0).toLocaleString("es-CO");
+const plata = n => (n < 0 ? "-$" : "$") + fmt(Math.round(Math.abs(n || 0)));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[$\s.]/g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const EN_CO = (() => { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return tz === "America/Bogota" || /-CO$/i.test(navigator.language || ""); } catch (e) { return true; } })();
+const precioTxt = () => EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP` : `US$${CFG.PRECIO_USD}`;
+const PAISES = [
+  ["", [["🇨🇴", "Colombia"], ["🇺🇸", "Estados Unidos"]]],
+  ["Centroamérica", [["🇬🇹", "Guatemala"], ["🇧🇿", "Belice"], ["🇸🇻", "El Salvador"], ["🇭🇳", "Honduras"], ["🇳🇮", "Nicaragua"], ["🇨🇷", "Costa Rica"], ["🇵🇦", "Panamá"]]],
+  ["Norteamérica y Caribe", [["🇲🇽", "México"], ["🇩🇴", "República Dominicana"], ["🇵🇷", "Puerto Rico"]]],
+  ["Suramérica", [["🇻🇪", "Venezuela"], ["🇪🇨", "Ecuador"], ["🇵🇪", "Perú"], ["🇧🇴", "Bolivia"], ["🇨🇱", "Chile"], ["🇦🇷", "Argentina"], ["🇵🇾", "Paraguay"], ["🇺🇾", "Uruguay"]]],
+  ["Otro", [["🌎", "Otro país"]]]
+];
+function paisGuardado() { try { return localStorage.getItem("dlfia_pais") || (EN_CO ? "Colombia" : "Otro país"); } catch (e) { return EN_CO ? "Colombia" : "Otro país"; } }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
+function vibrar(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+function waLink(msg) { return `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+// Celular del cliente → formato de WhatsApp (Colombia por defecto)
+function telWa(t) { let d = String(t || "").replace(/\D/g, ""); if (/^3\d{9}$/.test(d)) d = "57" + d; return d.length >= 8 ? d : ""; }
+const fechaC = ts => new Date(ts).toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+const fechaK = k => new Date(k + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+const fechaL = k => new Date(k + "T12:00").toLocaleDateString("es-CO", { day: "numeric", month: "long" });
+function diasPara(f) { if (!f) return null; const a = new Date(f + "T12:00"), b = new Date(hoy() + "T12:00"); return Math.round((a - b) / 864e5); }
+
+// ================= ESTADO (en este celular; con PRO, copia en la nube) =================
+const KEY = "dlfiados_v1";
+let S = null;
+function nuevoEstado() {
+  return { v: 1, setup: false, device: "df-" + uid() + uid(), meta: { negocio: "", nequi: "", llave: "", t: 0 },
+    clientes: [], movs: [], cobros: {}, pro: null, nube: null, ajustes: { tema: "", tono: "amable" } };
+}
+function cargar() {
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  const base = nuevoEstado();
+  if (!S || typeof S !== "object") S = base;
+  for (const k in base) if (S[k] === undefined) S[k] = base[k];
+  S.ajustes = Object.assign(base.ajustes, S.ajustes || {});
+  S.meta = Object.assign(base.meta, S.meta || {});
+}
+let nubeTimer = null;
+function guardar(subirNube) {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); }
+  if (subirNube !== false && S.pro) { S.nubeSucia = true; clearTimeout(nubeTimer); nubeTimer = setTimeout(subir, 4000); }
+}
+const vivos = arr => arr.filter(x => !x.x);
+const CL = () => vivos(S.clientes);
+const cliente = id => S.clientes.find(c => c.id === id);
+function tocar(o) { o.t = Date.now(); return o; }
+const esPro = () => !!S.pro;
+
+// ================= CUENTAS DE CADA CLIENTE =================
+// Los abonos pagan primero los fiados más viejos. Así se sabe qué está vencido y si pagó a tiempo.
+let EST = new Map();
+function calcular(c) {
+  const ms = vivos(S.movs).filter(m => m.c === c.id).sort((a, b) => a.f - b.f);
+  const fi = [], cola = []; let favor = 0, totF = 0, totA = 0, ult = 0;
+  for (const m of ms) {
+    const v = Math.max(0, num(m.val)); ult = Math.max(ult, m.f);
+    if (m.tipo === "f") {
+      totF += v; const it = { m, rest: v, pago: null };
+      const usa = Math.min(favor, it.rest); favor -= usa; it.rest -= usa; if (it.rest <= 0) it.pago = m.f;
+      fi.push(it); if (it.rest > 0) cola.push(it);
+    } else {
+      totA += v; let a = v;
+      while (a > 0 && cola.length) { const it = cola[0]; const usa = Math.min(a, it.rest); it.rest -= usa; a -= usa; if (it.rest <= 0.0001) { it.rest = 0; it.pago = m.f; cola.shift(); } }
+      favor += a;
+    }
+  }
+  const saldo = Math.round(totF - totA);
+  const pend = fi.filter(x => x.rest > 0);
+  let aTiempo = 0, tarde = 0;
+  fi.forEach(x => { if (x.pago && x.m.prom) { if (keyDe(new Date(x.pago)) <= x.m.prom) aTiempo++; else tarde++; } });
+  let diasV = 0, vencido = 0, prox = "";
+  pend.forEach(x => { if (!x.m.prom) return; const d = diasPara(x.m.prom); if (d < 0) { diasV = Math.max(diasV, -d); vencido += x.rest; } else if (!prox || x.m.prom < prox) prox = x.m.prom; });
+  let cal;
+  if (diasV > 15 || (tarde >= 2 && tarde > aTiempo)) cal = { k: "r", e: "🔴", t: "No fiar" };
+  else if (diasV > 0 || tarde > 0) cal = { k: "y", e: "🟡", t: "Regular" };
+  else if (aTiempo > 0) cal = { k: "g", e: "🟢", t: "Buen pagador" };
+  else cal = { k: "n", e: "⚪", t: "Nuevo" };
+  return { saldo, pend, aTiempo, tarde, diasV, vencido: Math.round(vencido), prox, cal, ult, n: ms.length };
+}
+function recalcular() { EST = new Map(); CL().forEach(c => EST.set(c.id, calcular(c))); }
+const est = c => EST.get(c.id) || calcular(c);
+const porCobrar = () => CL().reduce((s, c) => s + Math.max(0, est(c).saldo), 0);
+const totVencido = () => CL().reduce((s, c) => s + est(c).vencido, 0);
+const deudores = () => CL().filter(c => est(c).saldo > 0);
+// Para cobrar: vencidos (más días primero) y los que pagan hoy
+const paraCobrar = () => deudores().filter(c => est(c).diasV > 0 || est(c).prox === hoy()).sort((a, b) => est(b).diasV - est(a).diasV || est(b).saldo - est(a).saldo);
+function sumaMes(tipo, off) {
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - (off || 0)); const k = keyDe(d).slice(0, 7);
+  return vivos(S.movs).filter(m => m.tipo === tipo && cliente(m.c) && !cliente(m.c).x && keyDe(new Date(m.f)).slice(0, 7) === k).reduce((s, m) => s + num(m.val), 0);
+}
+const mesN = off => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - off); return d.toLocaleDateString("es-CO", { month: "long" }); };
+function calTag(e) { return `<span class="cal ${e.cal.k}">${e.cal.e} ${e.cal.t}</span>`; }
+function deudaTag(e) {
+  if (e.saldo <= 0) return e.saldo < 0 ? `<span class="tag b">Saldo a favor ${plata(-e.saldo)}</span>` : `<span class="tag g">Al día</span>`;
+  if (e.diasV > 0) return `<span class="tag r">Vencido hace ${e.diasV} día${e.diasV === 1 ? "" : "s"}</span>`;
+  if (e.prox) { const d = diasPara(e.prox); return d === 0 ? `<span class="tag o">Paga hoy</span>` : d === 1 ? `<span class="tag o">Paga mañana</span>` : `<span class="tag k">Paga el ${fechaC(new Date(e.prox + "T12:00"))}</span>`; }
+  return `<span class="tag k">Sin fecha de pago</span>`;
+}
+const inicial = n => esc((String(n || "?").trim()[0] || "?").toUpperCase());
+const hace = ts => { if (!ts) return "—"; const m = Math.round((Date.now() - new Date(ts)) / 6e4); return m < 60 ? `hace ${Math.max(m, 1)} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} día${Math.round(m / 1440) === 1 ? "" : "s"}`; };
+
+// ================= HOJAS (ventanas) =================
+let sheetClose = null;
+function openSheet(html, onMount, onClose) {
+  $("#sheet").innerHTML = html; $("#scrim").classList.add("on"); sheetClose = onClose || null; $("#sheet").scrollTop = 0;
+  if (onMount) onMount($("#sheet"));
+}
+function closeSheet() { $("#scrim").classList.remove("on"); const f = sheetClose; sheetClose = null; if (f) f(); }
+$("#scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+function confirmar(titulo, msg, si, clase) {
+  return new Promise(res => {
+    openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn ${clase || ""}" data-y>${si || "Sí"}</button></div>`,
+      sh => { sh.querySelector("[data-n]").onclick = () => closeSheet(); sh.querySelector("[data-y]").onclick = () => { sheetClose = null; closeSheet(); res(true); }; },
+      () => res(false));
+  });
+}
+function avisar(titulo, msg) {
+  return new Promise(res => openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><button class="btn wide" data-y>Entendido</button>`,
+    sh => sh.querySelector("[data-y]").onclick = () => closeSheet(), () => res()));
+}
+
+// ================= RENDER =================
+let tab = "inicio", filtro = "todos", busca = "";
+function go(t) { tab = t; render(); scrollTo({ top: 0, behavior: "smooth" }); }
+document.querySelectorAll("#tabs [data-tab]").forEach(b => b.onclick = () => go(b.dataset.tab));
+function render() {
+  aplicarTema(); recalcular();
+  const setup = S.setup;
+  $("#tabs").classList.toggle("hidden", !setup);
+  $("#planBar").classList.toggle("hidden", !setup);
+  $("#fab").classList.toggle("hidden", !setup || tab !== "clientes");
+  $("#negTxt").textContent = setup ? (S.meta.negocio || "Mi negocio") : "Cobra lo que te deben";
+  if (!setup) { $("#view").innerHTML = vistaBienvenida(); montarBienvenida(); return; }
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const nc = paraCobrar().length;
+  $("#bCob").textContent = nc; $("#bCob").classList.toggle("hidden", !nc);
+  const pro = esPro(), dueno = !!(S.pro && S.pro.dueno);
+  $("#planBarT").textContent = dueno ? "👑 Plan ilimitado · DL COMPANY" : pro ? "👑 Plan PRO" : "Plan Gratis";
+  $("#planBarS").textContent = dueno ? "Cuenta del dueño: todo ilimitado, sin costo" : pro ? "Clientes ilimitados y copia en la nube" : `${CL().length} de ${CFG.GRATIS.clientes} clientes · sin copia en la nube`;
+  $("#plansBtn").textContent = pro ? "Ver mi plan" : "👑 Ver planes";
+  const v = { inicio: vistaInicio, clientes: vistaClientes, cobrar: vistaCobrar, reportes: vistaReportes, mas: vistaMas }[tab] || vistaInicio;
+  $("#view").innerHTML = v();
+  montar();
+}
+
+// ---------- Bienvenida ----------
+function vistaBienvenida() {
+  return `<div class="welcome">
+    <img src="icon-512.png" alt="DL FIADOS">
+    <h1>Bienvenido a DL FIADOS</h1>
+    <p class="sub">Bota el cuaderno de los fiados y recupera la plata que te deben.</p>
+    <div class="wsteps">
+      <div><span>📒</span>Anota en segundos lo que te quedan debiendo y los abonos</div>
+      <div><span>📲</span>Cobra por WhatsApp con un toque, con tu Nequi o llave Bre-B</div>
+      <div><span>⏰</span>Ve quién está atrasado y cuánto te deben en total</div>
+      <div><span>🟢🔴</span>Sabe quién es buen pagador y a quién no volverle a fiar</div>
+    </div>
+    <div class="card" style="text-align:left">
+      <label class="fl" for="wNegocio">🏪 ¿Cómo se llama tu negocio?</label>
+      <input class="in" id="wNegocio" maxlength="40" placeholder="Ej: Tienda Don Lenin">
+      <button class="btn wide" id="wEmpezar" style="margin-top:12px">📒 Empezar a anotar fiados</button>
+      <button class="btn ghost wide" id="wRecuperar" style="margin-top:8px">☁️ Ya tengo PRO: recuperar mis datos</button>
+      <p class="hint" style="margin:10px 0 0;font-size:12.5px">No necesitas crear cuenta ni dar tu correo. Tus datos se guardan en este celular.</p>
+    </div>
+  </div>`;
+}
+function montarBienvenida() {
+  $("#wEmpezar").onclick = () => {
+    S.meta = tocar(Object.assign(S.meta, { negocio: $("#wNegocio").value.trim() || "Mi negocio" }));
+    S.setup = true; guardar(); tab = "inicio"; render();
+    visita("cuenta");
+    if (TOUR) endTour();
+    setTimeout(() => { if (!tourVisto("app")) startTour("app"); }, 400);
+  };
+  $("#wRecuperar").onclick = () => { if (TOUR) endTour(); recuperarConCodigo(); };
+}
+
+// ---------- Inicio ----------
+function saludo() { const h = new Date().getHours(); return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches"; }
+function filaCliente(c, extra) {
+  const e = est(c);
+  return `<div class="li"><div class="em av">${inicial(c.n)}</div>
+    <div class="tx" data-cli="${c.id}"><b>${esc(c.n)}</b><small>${extra != null ? extra : `${calTag(e)} ${deudaTag(e)}`}</small></div>
+    <div class="mt ${e.diasV > 0 ? "r" : ""}" data-cli="${c.id}">${plata(Math.max(0, e.saldo))}<small>${e.saldo > 0 ? "debe" : "al día"}</small></div></div>`;
+}
+function filaMov(m, conNombre) {
+  const c = cliente(m.c), f = m.tipo === "f";
+  return `<div class="mv" data-mov="${m.id}"><div class="ic ${f ? "f" : "a"}">${f ? "📝" : "💵"}</div>
+    <div class="tx"><b>${conNombre && c ? esc(c.n) + " · " : ""}${f ? "Fiado" : "Abono"}${m.desc ? " · " + esc(m.desc) : ""}</b>
+    <small>${new Date(m.f).toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" })} ${new Date(m.f).toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" })}${f && m.prom ? ` · paga el ${fechaC(new Date(m.prom + "T12:00"))}` : ""}</small></div>
+    <div class="v ${f ? "f" : "a"}">${f ? "+" : "−"}${plata(m.val)}</div></div>`;
+}
+function vistaInicio() {
+  const pc = porCobrar(), ve = totVencido(), cob = sumaMes("a", 0), deu = deudores().length, hoyL = paraCobrar();
+  const ult = vivos(S.movs).filter(m => cliente(m.c) && !cliente(m.c).x).sort((a, b) => b.f - a.f).slice(0, 6);
+  return `<div class="hello"><h2>${saludo()} 👋</h2><p>${esc(S.meta.negocio || "Mi negocio")} · ${new Date().toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" })}</p></div>
+  <div class="card hero" id="hero"><small>💰 Te deben en total</small><div class="n">${plata(pc)}</div><small>${deu ? `${deu} cliente${deu === 1 ? "" : "s"} con deuda` : "Nadie te debe. ¡Bien!"}</small></div>
+  <div class="kpis" id="kpis">
+    <button class="kpi r" data-go="cobrar" type="button"><div class="n">${plata(ve)}</div><div class="t">⏰ Vencido (${paraCobrar().filter(c => est(c).diasV > 0).length})</div></button>
+    <button class="kpi g" data-go="reportes" type="button"><div class="n">${plata(cob)}</div><div class="t">💵 Cobrado en ${mesN(0)}</div></button>
+  </div>
+  <div class="quick" id="quick">
+    <button class="qb" id="qFiar" type="button"><span>📝</span>Anotar fiado</button>
+    <button class="qb" id="qAbono" type="button"><span>💵</span>Recibir abono</button>
+    <button class="qb" id="qCliente" type="button"><span>👤</span>Nuevo cliente</button>
+  </div>
+  ${!CL().length ? `<div class="card"><div class="empty"><div class="big">📒</div><p><b>Empieza agregando a tu primer cliente.</b><br>Luego le anotas lo que te quede debiendo.</p><button class="btn" id="eCliente">👤 Agregar cliente</button></div></div>` : ""}
+  ${CL().length ? `<div class="card" id="cHoy"><h3>📲 Para cobrar hoy <button class="more" data-go="cobrar">Ver todos ›</button></h3>
+    ${hoyL.length ? hoyL.slice(0, 5).map(c => `<div class="li"><div class="em av">${inicial(c.n)}</div><div class="tx" data-cli="${c.id}"><b>${esc(c.n)} · ${plata(est(c).saldo)}</b><small>${deudaTag(est(c))}${S.cobros[c.id] ? ` · recordado ${hace(S.cobros[c.id])}` : ""}</small></div><button class="btn wa sm" data-cobrar="${c.id}">📲 Cobrar</button></div>`).join("")
+      : `<p class="hint" style="margin:0">✅ Hoy no tienes cobros vencidos. Cuando alguien se atrase en su fecha de pago aparecerá aquí.</p>`}</div>` : ""}
+  ${ult.length ? `<div class="card"><h3>🕒 Últimos movimientos</h3>${ult.map(m => filaMov(m, true)).join("")}</div>` : ""}
+  ${!S.meta.nequi && !S.meta.llave && CL().length ? `<div class="pend">💳 Pon tu <b>Nequi</b> o <b>llave Bre-B</b> para que salgan en los mensajes de cobro. <button class="btn sm" id="eDatos" style="margin-top:6px">Configurar</button></div>` : ""}`;
+}
+
+// ---------- Clientes ----------
+function vistaClientes() {
+  const q = norm(busca);
+  const F = { todos: () => true, deben: e => e.saldo > 0, vencidos: e => e.diasV > 0, aldia: e => e.saldo <= 0, nofiar: e => e.cal.k === "r" };
+  const todos = CL(), n = k => todos.filter(c => F[k](est(c))).length;
+  const lista = todos.filter(c => F[filtro](est(c)) && (!q || norm(c.n + " " + (c.tel || "") + " " + (c.nota || "")).includes(q)))
+    .sort((a, b) => est(b).diasV - est(a).diasV || est(b).saldo - est(a).saldo || a.n.localeCompare(b.n));
+  return `<div class="search"><input class="in" id="busca" placeholder="🔎 Buscar cliente por nombre o celular" value="${esc(busca)}" autocomplete="off"></div>
+    <div class="chips">${[["todos", "Todos"], ["deben", "💰 Deben"], ["vencidos", "⏰ Vencidos"], ["aldia", "✅ Al día"], ["nofiar", "🔴 No fiar"]].map(([k, t]) => `<button class="chip ${filtro === k ? "on" : ""}" data-f="${k}">${t} · ${n(k)}</button>`).join("")}</div>
+    <div class="card" id="cLista">${lista.length ? lista.map(c => filaCliente(c)).join("") : `<div class="empty"><div class="big">👥</div><p>${todos.length ? "No hay clientes con ese filtro." : "Aún no tienes clientes. Toca <b>＋</b> para agregar el primero."}</p></div>`}</div>
+    ${!esPro() ? `<p class="hint" style="text-align:center">Plan Gratis: ${todos.length} de ${CFG.GRATIS.clientes} clientes.</p>` : ""}`;
+}
+
+// ---------- Cobrar ----------
+function vistaCobrar() {
+  const lista = deudores().sort((a, b) => est(b).diasV - est(a).diasV || (est(a).prox || "9").localeCompare(est(b).prox || "9") || est(b).saldo - est(a).saldo);
+  return `<div class="card hero"><small>⏰ Vencido</small><div class="n">${plata(totVencido())}</div><small>de ${plata(porCobrar())} que te deben en total</small></div>
+    <p class="hint">Toca <b>📲 Cobrar</b>: se abre el WhatsApp del cliente con el mensaje listo, el detalle de lo que debe y tus datos de pago.</p>
+    ${!S.meta.nequi && !S.meta.llave ? `<div class="pend">💳 Aún no pones tu Nequi o llave Bre-B. <button class="btn sm" id="eDatos" style="margin-top:6px">Configurar datos de cobro</button></div>` : ""}
+    <div class="card" id="cCobrar">${lista.length ? lista.map(c => { const e = est(c); return `<div class="li"><div class="em av">${inicial(c.n)}</div>
+      <div class="tx" data-cli="${c.id}"><b>${esc(c.n)} · ${plata(e.saldo)}</b><small>${deudaTag(e)} ${calTag(e)}</small>${S.cobros[c.id] ? `<small>📨 Recordado ${hace(S.cobros[c.id])}</small>` : ""}</div>
+      <button class="btn wa sm" data-cobrar="${c.id}">📲 Cobrar</button></div>`; }).join("")
+      : `<div class="empty"><div class="big">🎉</div><p>Nadie te debe en este momento.</p></div>`}</div>`;
+}
+
+// ---------- Reportes ----------
+function vistaReportes() {
+  const pro = esPro(), M = pro ? 6 : 2;
+  const meses = Array.from({ length: 6 }, (_, i) => ({ i, n: mesN(i), a: sumaMes("a", i), f: sumaMes("f", i) }));
+  const mx = Math.max(1, ...meses.map(m => Math.max(m.a, m.f)));
+  const barras = m => `<div style="margin:8px 0"><small style="font-weight:900;color:var(--mid);text-transform:capitalize">${m.n}</small>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800"><span>💵 Cobrado ${plata(m.a)}</span><span style="color:var(--red)">📝 Fiado ${plata(m.f)}</span></div>
+      <div class="bar"><i style="width:${m.a * 100 / mx}%;background:linear-gradient(90deg,#16a34a,#22c55e)"></i></div><div class="bar" style="margin-top:3px"><i style="width:${m.f * 100 / mx}%;background:linear-gradient(90deg,#ef4444,#f97316)"></i></div></div>`;
+  const conHist = CL().filter(c => est(c).n);
+  const buenos = conHist.filter(c => est(c).cal.k === "g").sort((a, b) => est(b).aTiempo - est(a).aTiempo).slice(0, pro ? 10 : 3);
+  const malos = conHist.filter(c => est(c).cal.k === "r").sort((a, b) => est(b).diasV - est(a).diasV).slice(0, pro ? 10 : 3);
+  const top = deudores().sort((a, b) => est(b).saldo - est(a).saldo).slice(0, pro ? 10 : 3);
+  const tasa = (() => { const f = meses[0].f + meses[1].f, a = meses[0].a + meses[1].a; return f ? Math.min(100, Math.round(a * 100 / f)) : null; })();
+  return `<div class="card" id="cMeses"><h3>📅 Cobrado vs. fiado</h3>
+      ${tasa != null ? `<p class="hint" style="margin:0 0 4px">En los últimos 2 meses cobraste <b>${tasa}%</b> de lo que fiaste.</p>` : ""}
+      ${meses.slice(0, M).map(barras).join("")}
+      ${!pro ? `<div class="lock"><div style="filter:blur(4px);opacity:.6;pointer-events:none">${meses.slice(2, 4).map(barras).join("")}</div><div class="veil"><button class="btn gold sm" data-pro="reportes">👑 Ver 6 meses con PRO</button></div></div>` : ""}
+    </div>
+    <div class="card"><h3>💰 Los que más te deben</h3>${top.length ? top.map(c => filaCliente(c)).join("") : `<p class="hint" style="margin:0">Nadie te debe.</p>`}</div>
+    <div class="card"><h3>🟢 Mejores pagadores</h3>${buenos.length ? buenos.map(c => filaCliente(c, `${calTag(est(c))} ${est(c).aTiempo} pago${est(c).aTiempo === 1 ? "" : "s"} a tiempo`)).join("") : `<p class="hint" style="margin:0">Cuando tus clientes paguen antes de su fecha aparecerán aquí.</p>`}</div>
+    <div class="card"><h3>🔴 Cuidado: no fiar</h3>${malos.length ? malos.map(c => filaCliente(c, `${calTag(est(c))} ${est(c).diasV ? `atrasado ${est(c).diasV} días` : `${est(c).tarde} pagos tarde`}`)).join("") : `<p class="hint" style="margin:0">✅ Ningún cliente está en rojo.</p>`}
+      <p class="hint" style="margin:8px 0 0;font-size:12px">🔴 = más de 15 días atrasado o paga tarde casi siempre · 🟡 = se ha atrasado alguna vez · 🟢 = paga a tiempo.</p></div>
+    ${!pro ? `<button class="btn gold wide" data-pro="reportes" style="margin-bottom:12px">👑 Ver reportes completos con PRO</button>` : ""}`;
+}
+
+// ---------- Más ----------
+function vistaMas() {
+  const pro = esPro();
+  return `<div class="card"><h3>🏪 Mi negocio</h3>
+    <button class="btn ghost wide" id="aNeg" style="margin-bottom:8px;justify-content:flex-start">🏪 ${esc(S.meta.negocio || "Mi negocio")}</button>
+    <button class="btn ghost wide" id="aDatos" style="justify-content:flex-start">💳 Datos de cobro: ${S.meta.nequi || S.meta.llave ? esc([S.meta.nequi && "Nequi " + S.meta.nequi, S.meta.llave && "Bre-B " + S.meta.llave].filter(Boolean).join(" · ")) : "sin configurar"}</button></div>
+  <div class="card" id="cNube"><h3>☁️ Copia en la nube ${pro ? "" : `<span class="tag y" style="margin-left:auto">👑 PRO</span>`}</h3>
+    ${pro ? `<div class="okbox">✅ Tus clientes y fiados se guardan solos en la nube. Si pierdes o cambias el celular, los recuperas con tu código.</div>
+      <p class="hint" style="font-size:12.5px;margin:4px 0 8px">Última copia: <b>${S.nube && S.nube.ts ? hace(S.nube.ts) : "aún no"}</b></p>
+      <div class="grid2"><button class="btn ghost" id="nSubir">☁️ Guardar ahora</button><button class="btn ghost" id="nBajar">⬇️ Recuperar</button></div>`
+    : `<p class="hint" style="margin:0 0 8px">Si se te pierde o se daña el celular, se pierden tus cuentas. Con <b>PRO</b> todo queda guardado en la nube y lo recuperas en otro celular.</p><button class="btn gold wide" data-pro="nube">👑 Activar copia en la nube</button>`}</div>
+  <div class="card"><h3>⚙️ Ajustes</h3>
+    <div class="grid2" style="margin-bottom:8px"><button class="btn ghost" id="aExp">💾 Copia en archivo</button><button class="btn ghost" id="aImp">📂 Restaurar archivo</button></div>
+    <button class="btn ghost wide hidden" id="aInstall" style="margin-bottom:8px">📲 Instalar la app en el celular</button>
+    <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Necesito ayuda con ${APP}`)}">💬 Soporte por WhatsApp</a>
+    <button class="btn ghost wide sm" id="aBorrar" style="color:var(--red)">🗑️ Borrar todos los datos de este celular</button>
+  </div>
+  ${esAdminCel() ? `<button class="btn wide" id="aAdmin" style="background:#1f2937;margin-bottom:12px">🛠️ Panel de administrador</button>` : `<button class="btn ghost wide sm" id="aAdmin" style="margin-bottom:12px;opacity:.8">🔐 Acceso administrador DL COMPANY</button>`}`;
+}
+
+// ================= EVENTOS =================
+const PRO_MSG = {
+  clientes: `El plan Gratis lleva hasta <b>${CFG.GRATIS.clientes} clientes</b>. Con <b>PRO</b> tienes clientes ilimitados, copia en la nube y reportes completos.`,
+  reportes: "Con <b>PRO</b> ves 6 meses de cobros y fiados y las listas completas de buenos y malos pagadores.",
+  nube: "Con <b>PRO</b> tus clientes y fiados se guardan solos en la nube. Si pierdes el celular, los recuperas con tu código."
+};
+function montar() {
+  const V = $("#view"), q = s => V.querySelector(s);
+  V.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  V.querySelectorAll("[data-cli]").forEach(b => b.onclick = () => verCliente(b.dataset.cli));
+  V.querySelectorAll("[data-cobrar]").forEach(b => b.onclick = () => cobrar(b.dataset.cobrar));
+  V.querySelectorAll("[data-pro]").forEach(b => b.onclick = () => pedirPro(PRO_MSG[b.dataset.pro]));
+  V.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; render(); });
+  V.querySelectorAll("#hero").forEach(b => b.onclick = () => { filtro = "deben"; go("clientes"); });
+  if (q("#qFiar")) q("#qFiar").onclick = () => formMov("f");
+  if (q("#qAbono")) q("#qAbono").onclick = () => formMov("a");
+  if (q("#qCliente")) q("#qCliente").onclick = () => formCliente();
+  if (q("#eCliente")) q("#eCliente").onclick = () => formCliente();
+  if (q("#eDatos")) q("#eDatos").onclick = datosCobro;
+  if (q("#busca")) { const i = q("#busca"); i.oninput = () => { busca = i.value; const pos = i.selectionStart; render(); const n = $("#busca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  if (q("#aNeg")) q("#aNeg").onclick = cambiarNegocio;
+  if (q("#aDatos")) q("#aDatos").onclick = datosCobro;
+  if (q("#nSubir")) q("#nSubir").onclick = async () => { const ok = await subir(true); toast(ok ? "☁️ Copia guardada en la nube" : "⚠️ No se pudo. Revisa tu internet"); render(); };
+  if (q("#nBajar")) q("#nBajar").onclick = () => bajarNube(false);
+  if (q("#aExp")) q("#aExp").onclick = exportar;
+  if (q("#aImp")) q("#aImp").onclick = importar;
+  if (q("#aBorrar")) q("#aBorrar").onclick = borrarTodo;
+  if (q("#aAdmin")) q("#aAdmin").onclick = abrirAdmin;
+  if (q("#aInstall") && deferredInstall) { q("#aInstall").classList.remove("hidden"); q("#aInstall").onclick = instalar; }
+}
+$("#fab").onclick = () => formCliente();
+
+// ================= CLIENTES =================
+function puedeCliente() {
+  if (esPro() || CL().length < CFG.GRATIS.clientes) return true;
+  pedirPro(PRO_MSG.clientes); return false;
+}
+function formCliente(id, alGuardar) {
+  const c = id ? cliente(id) : null;
+  if (!c && !puedeCliente()) return;
+  const d = c || { n: "", tel: "", cupo: "", nota: "" };
+  openSheet(`<h3>${c ? "✏️ Editar cliente" : "👤 Nuevo cliente"}</h3>
+    <label class="fl" for="cN">Nombre</label><input class="in" id="cN" maxlength="40" value="${esc(d.n)}" placeholder="Ej: Doña Marta (la del 3er piso)">
+    <label class="fl" for="cT">Celular (para cobrarle por WhatsApp)</label><input class="in" id="cT" type="tel" inputmode="tel" maxlength="20" value="${esc(d.tel)}" placeholder="Ej: 300 123 4567">
+    <label class="fl" for="cC">Cupo máximo que le fías (opcional)</label><input class="in" id="cC" inputmode="numeric" value="${d.cupo ? fmt(d.cupo) : ""}" placeholder="Ej: 50.000">
+    <label class="fl" for="cO">Nota (opcional)</label><input class="in" id="cO" maxlength="80" value="${esc(d.nota)}" placeholder="Ej: paga los viernes, trabaja en la obra">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>${c ? "Guardar" : "Agregar"}</button></div>
+    ${c ? `<button class="btn ghost wide sm" data-del style="margin-top:10px;color:var(--red)">🗑️ Borrar cliente</button>` : ""}`, sh => {
+    const cc = sh.querySelector("#cC"); cc.oninput = () => { const v = num(cc.value); cc.value = v ? fmt(v) : ""; };
+    sh.querySelector("[data-x]").onclick = () => c ? verCliente(c.id) : closeSheet();
+    setTimeout(() => !c && sh.querySelector("#cN").focus(), 250);
+    sh.querySelector("[data-ok]").onclick = () => {
+      const n = sh.querySelector("#cN").value.trim(); if (!n) { toast("Escribe el nombre del cliente"); return; }
+      const ya = CL().find(x => norm(x.n) === norm(n) && (!c || x.id !== c.id)); if (ya) { toast("Ya tienes un cliente con ese nombre"); return; }
+      const o = c || { id: uid(), creado: Date.now() };
+      Object.assign(o, { n, tel: sh.querySelector("#cT").value.trim(), cupo: num(cc.value), nota: sh.querySelector("#cO").value.trim() }); tocar(o);
+      if (!c) S.clientes.push(o);
+      guardar(); render(); vibrar(15);
+      if (alGuardar) alGuardar(o); else if (c) verCliente(o.id); else { closeSheet(); toast(`👤 ${n} agregado`); verCliente(o.id); }
+    };
+    const del = sh.querySelector("[data-del]");
+    if (del) del.onclick = async () => {
+      const e = est(c);
+      if (!(await confirmar("🗑️ Borrar cliente", `Se borra <b>${esc(c.n)}</b> con todo su historial.${e.saldo > 0 ? ` <b style="color:var(--red)">Todavía te debe ${plata(e.saldo)}.</b>` : ""}`, "Borrar", "red"))) { verCliente(c.id); return; }
+      c.x = 1; tocar(c); vivos(S.movs).filter(m => m.c === c.id).forEach(m => { m.x = 1; tocar(m); }); guardar(); render(); toast("Cliente borrado");
+    };
+  });
+}
+function verCliente(id) {
+  const c = cliente(id); if (!c || c.x) return; recalcular();
+  const e = est(c), ms = vivos(S.movs).filter(m => m.c === id).sort((a, b) => b.f - a.f);
+  const usado = c.cupo ? Math.min(100, Math.max(0, e.saldo) * 100 / c.cupo) : 0;
+  openSheet(`<div style="display:flex;align-items:center;gap:10px"><div class="em av" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;background:var(--soft);color:var(--teal)">${inicial(c.n)}</div>
+      <div style="flex:1;min-width:0"><h3 style="margin:0">${esc(c.n)}</h3><div>${calTag(e)}</div></div></div>
+    <div class="tot" style="margin-top:12px"><span>${e.saldo > 0 ? "Te debe" : e.saldo < 0 ? "Saldo a favor" : "Está al día"}</span><b style="${e.saldo > 0 ? "color:var(--red)" : ""}">${plata(Math.abs(e.saldo))}</b></div>
+    <div style="font-size:13px;color:var(--mid)">${deudaTag(e)}${S.cobros[id] ? ` · 📨 recordado ${hace(S.cobros[id])}` : ""}</div>
+    ${c.cupo ? `<div style="margin-top:8px;font-size:12.5px;font-weight:800;color:var(--mid)">Cupo: ${plata(Math.max(0, e.saldo))} de ${plata(c.cupo)}<div class="bar"><i style="width:${usado}%;${usado >= 100 ? "background:var(--red)" : ""}"></i></div></div>` : ""}
+    ${c.tel || c.nota ? `<p class="hint" style="margin:8px 0 0;font-size:12.5px">${c.tel ? `📱 ${esc(c.tel)}` : ""}${c.tel && c.nota ? " · " : ""}${c.nota ? `📝 ${esc(c.nota)}` : ""}</p>` : ""}
+    <div class="acts3">
+      <button class="btn" data-a="f" style="background:var(--red)"><span>📝</span>Fiar</button>
+      <button class="btn ok" data-a="a" ${e.saldo > 0 ? "" : "disabled"}><span>💵</span>Abono</button>
+      <button class="btn wa" data-a="c" ${e.saldo > 0 ? "" : "disabled"}><span>📲</span>Cobrar</button>
+      <button class="btn ghost" data-a="e"><span>🧾</span>Cuenta</button>
+      <button class="btn ghost" data-a="ed"><span>✏️</span>Editar</button>
+      ${c.tel ? `<a class="btn ghost" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ""))}"><span>📞</span>Llamar</a>` : `<button class="btn ghost" data-a="x"><span>✖️</span>Cerrar</button>`}
+    </div>
+    ${e.n ? `<p class="hint" style="margin:0 0 4px;font-size:12.5px">${e.aTiempo} pago${e.aTiempo === 1 ? "" : "s"} a tiempo · ${e.tarde} tarde</p>` : ""}
+    <h3 style="font-size:15px;margin-top:6px">🗂️ Historial</h3>
+    ${ms.length ? ms.map(m => filaMov(m)).join("") + `<p class="hint" style="font-size:12px;margin:6px 0 0">Toca un movimiento para borrarlo si te equivocaste.</p>` : `<p class="hint">Sin movimientos todavía. Toca <b>📝 Fiar</b> para anotar lo que te quedó debiendo.</p>`}
+    <button class="btn ghost wide" style="margin-top:12px" data-a="x">Cerrar</button>`, sh => {
+    sh.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === "f") formMov("f", id); else if (a === "a") formMov("a", id); else if (a === "c") cobrar(id);
+      else if (a === "e") estadoCuenta(id); else if (a === "ed") formCliente(id); else closeSheet();
+    });
+    sh.querySelectorAll("[data-mov]").forEach(b => b.onclick = async () => {
+      const m = S.movs.find(x => x.id === b.dataset.mov); if (!m) return;
+      if (await confirmar("🗑️ Borrar movimiento", `¿Borrar el ${m.tipo === "f" ? "fiado" : "abono"} de <b>${plata(m.val)}</b> del ${fechaC(m.f)}${m.desc ? ` (${esc(m.desc)})` : ""}?`, "Borrar", "red")) { m.x = 1; tocar(m); guardar(); render(); toast("Movimiento borrado"); }
+      verCliente(id);
+    });
+  });
+}
+
+// ================= FIADOS Y ABONOS =================
+const PLAZOS = [["8 días", 8], ["15 días", 15], ["30 días", 30], ["Sin fecha", 0]];
+function formMov(tipo, cid) {
+  recalcular();
+  const fiar = tipo === "f";
+  const opciones = (fiar ? CL() : deudores()).sort((a, b) => a.n.localeCompare(b.n));
+  if (!fiar && !opciones.length) { avisar("💵 Recibir abono", "Ningún cliente te debe en este momento."); return; }
+  if (fiar && !CL().length) { formCliente(null, o => formMov("f", o.id)); return; }
+  let sel = cid || "", plazo = S.ajustes.plazo == null ? 15 : S.ajustes.plazo;
+  const c0 = cid ? cliente(cid) : null;
+  openSheet(`<h3>${fiar ? "📝 Anotar fiado" : "💵 Recibir abono"}</h3>
+    <label class="fl" for="mC">Cliente</label>
+    ${c0 ? `<div class="tot" style="margin:0"><span>👤 ${esc(c0.n)}</span><b style="font-size:15px">${fiar ? "debe " : "debe "}${plata(Math.max(0, est(c0).saldo))}</b></div>`
+      : `<select class="in" id="mC"><option value="">— Elige el cliente —</option>${opciones.map(c => `<option value="${c.id}">${esc(c.n)}${est(c).saldo > 0 ? ` · debe ${plata(est(c).saldo)}` : ""}</option>`).join("")}${fiar ? `<option value="__nuevo">➕ Cliente nuevo…</option>` : ""}</select>`}
+    <div id="mAviso"></div>
+    <label class="fl" for="mV">${fiar ? "¿Cuánto te quedó debiendo?" : "¿Cuánto abonó?"}</label>
+    <input class="in" id="mV" inputmode="numeric" placeholder="$0" style="font-size:22px;font-weight:900">
+    <div class="chips" style="margin-top:8px">${[1000, 2000, 5000, 10000, 20000, 50000].map(v => `<button class="chip" data-sum="${v}">+${fmt(v)}</button>`).join("")}${fiar ? "" : `<button class="chip" id="mTodo">Todo</button>`}</div>
+    <label class="fl" for="mD">${fiar ? "¿Qué se llevó? (opcional)" : "Nota (opcional)"}</label>
+    <input class="in" id="mD" maxlength="60" placeholder="${fiar ? "Ej: arroz, aceite y huevos" : "Ej: pagó por Nequi"}">
+    ${fiar ? `<label class="fl">¿Cuándo te paga?</label><div class="chips" id="mPl">${PLAZOS.map(([t, d]) => `<button class="chip ${plazo === d ? "on" : ""}" data-pl="${d}">${t}</button>`).join("")}<button class="chip ${plazo === -1 ? "on" : ""}" data-pl="-1">📅 Otra fecha</button></div>
+      <input class="in ${plazo === -1 ? "" : "hidden"}" id="mF" type="date" min="${hoy()}" value="${masDias(15)}">` : ""}
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn ${fiar ? "red" : "ok"}" data-ok>${fiar ? "📝 Anotar" : "💵 Registrar"}</button></div>`, sh => {
+    const V = sh.querySelector("#mV"), sC = sh.querySelector("#mC");
+    const aviso = () => {
+      const box = sh.querySelector("#mAviso"); box.innerHTML = ""; const c = sel && cliente(sel); if (!c) return;
+      const e = est(c), val = num(V.value);
+      if (fiar && e.cal.k === "r") box.innerHTML = `<div class="pend" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">🔴 <b>Ojo:</b> ${esc(c.n)} ${e.diasV ? `tiene ${plata(e.vencido)} vencidos hace ${e.diasV} días` : "casi siempre paga tarde"}. Piénsalo antes de fiarle más.</div>`;
+      else if (fiar && e.diasV > 0) box.innerHTML = `<div class="pend">🟡 ${esc(c.n)} tiene ${plata(e.vencido)} vencidos hace ${e.diasV} día${e.diasV === 1 ? "" : "s"}.</div>`;
+      if (fiar && c.cupo && Math.max(0, e.saldo) + val > c.cupo) box.innerHTML += `<div class="pend">⚠️ Con este fiado pasaría su cupo de ${plata(c.cupo)} (quedaría debiendo ${plata(Math.max(0, e.saldo) + val)}).</div>`;
+      if (!fiar && val > e.saldo && e.saldo > 0) box.innerHTML = `<div class="pend">El abono es mayor a lo que debe (${plata(e.saldo)}). La diferencia queda como saldo a favor.</div>`;
+    };
+    V.oninput = () => { const v = num(V.value); V.value = v ? "$" + fmt(v) : ""; aviso(); };
+    if (sC) sC.onchange = () => { if (sC.value === "__nuevo") { formCliente(null, o => formMov("f", o.id)); return; } sel = sC.value; aviso(); };
+    sh.querySelectorAll("[data-sum]").forEach(b => b.onclick = () => { V.value = "$" + fmt(num(V.value) + +b.dataset.sum); aviso(); vibrar(8); });
+    const todo = sh.querySelector("#mTodo"); if (todo) todo.onclick = () => { const c = sel && cliente(sel); if (!c) { toast("Primero elige el cliente"); return; } V.value = "$" + fmt(est(c).saldo); aviso(); };
+    sh.querySelectorAll("[data-pl]").forEach(b => b.onclick = () => { plazo = +b.dataset.pl; sh.querySelectorAll("[data-pl]").forEach(x => x.classList.toggle("on", x === b)); sh.querySelector("#mF").classList.toggle("hidden", plazo !== -1); });
+    sh.querySelector("[data-x]").onclick = () => cid ? verCliente(cid) : closeSheet();
+    setTimeout(() => (sel ? V : sC || V).focus(), 250);
+    aviso();
+    sh.querySelector("[data-ok]").onclick = () => {
+      const c = sel && cliente(sel), val = Math.round(num(V.value));
+      if (!c) { toast("Elige el cliente"); return; }
+      if (val <= 0) { toast("Escribe el valor"); V.focus(); return; }
+      let prom = "";
+      if (fiar) { prom = plazo === -1 ? sh.querySelector("#mF").value : plazo > 0 ? masDias(plazo) : ""; S.ajustes.plazo = plazo; }
+      const antes = est(c).saldo;
+      const m = tocar({ id: uid(), c: c.id, tipo, val, desc: sh.querySelector("#mD").value.trim(), f: Date.now(), prom });
+      S.movs.push(m); guardar(); render(); vibrar([20, 30, 20]);
+      const ahora = est(c).saldo;
+      const tel = telWa(c.tel), msg = fiar ? msgFiado(c, m, ahora) : msgRecibo(c, m, ahora);
+      openSheet(`<div style="text-align:center;font-size:52px">${fiar ? "📝" : "✅"}</div>
+        <h3 style="text-align:center">${fiar ? "Fiado anotado" : "Abono registrado"}</h3>
+        <p class="hint" style="text-align:center">${esc(c.n)} ${fiar ? `ahora te debe <b>${plata(ahora)}</b>${prom ? ` · paga el <b>${fechaL(prom)}</b>` : ""}` : ahora > 0 ? `abonó ${plata(val)} y queda debiendo <b>${plata(ahora)}</b>` : antes > 0 ? `<b>quedó a paz y salvo</b> 🎉` : `tiene saldo a favor de <b>${plata(-ahora)}</b>`}.</p>
+        ${tel ? `<a class="btn wa wide" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(msg)}" data-env>📤 ${fiar ? "Enviarle el comprobante por WhatsApp" : "Enviarle el recibo por WhatsApp"}</a>` : `<p class="hint" style="text-align:center;font-size:12.5px">Agrega el celular de ${esc(c.n)} para enviarle ${fiar ? "comprobantes" : "recibos"} por WhatsApp.</p>`}
+        <div class="acts"><button class="btn ghost" data-ver>Ver cliente</button><button class="btn" data-x>Listo</button></div>`, s2 => {
+        s2.querySelector("[data-x]").onclick = closeSheet; s2.querySelector("[data-ver]").onclick = () => verCliente(c.id);
+        const env = s2.querySelector("[data-env]"); if (env) env.addEventListener("click", () => setTimeout(closeSheet, 400));
+      });
+    };
+  });
+}
+
+// ================= MENSAJES DE WHATSAPP =================
+function pie() { return esPro() ? "" : `\n\n_Enviado con DL FIADOS 📒 ${URL_PUBLICA}_`; }
+function datosPago() {
+  const l = [];
+  if (S.meta.nequi) l.push(`• Nequi: *${S.meta.nequi}*`);
+  if (S.meta.llave) l.push(`• Llave Bre-B: *${S.meta.llave}*`);
+  return l.length ? `\n\n💳 Puedes pagar por:\n${l.join("\n")}` : "";
+}
+function detalle(e, max) {
+  const p = e.pend.slice(-(max || 8));
+  return p.map(x => `• ${fechaC(x.m.f)}${x.m.desc ? " · " + x.m.desc : ""} · ${plata(x.rest)}${x.rest < num(x.m.val) ? ` (de ${plata(x.m.val)})` : ""}`).join("\n") + (e.pend.length > p.length ? `\n• … y ${e.pend.length - p.length} más` : "");
+}
+const nombre1 = c => String(c.n).trim().split(/\s+/)[0];
+const TONOS = [["amable", "🙂 Amable"], ["recordatorio", "📌 Recordatorio"], ["firme", "⚠️ Firme"]];
+function msgCobro(c, tono) {
+  const e = est(c), neg = S.meta.negocio || "tu tienda", n = nombre1(c);
+  const venc = e.diasV > 0 ? ` (vencido desde hace ${e.diasV} día${e.diasV === 1 ? "" : "s"})` : e.prox ? ` (acordamos el pago para el ${fechaL(e.prox)})` : "";
+  const det = `\n\n🧾 *Detalle:*\n${detalle(e)}\n\n*Total: ${plata(e.saldo)}*`;
+  if (tono === "firme") return `Hola ${n}, te escribe ${neg}.\n\nTienes un saldo pendiente de *${plata(e.saldo)}*${venc}. Te pido el favor de ponerte al día lo antes posible o decirme qué día pagas.${det}${datosPago()}\n\nCuando pagues, envíame el comprobante por aquí. Gracias.${pie()}`;
+  if (tono === "recordatorio") return `Hola ${n} 👋 Te recuerdo de ${neg} que tienes pendiente *${plata(e.saldo)}*${venc}.${det}${datosPago()}\n\nCuando pagues, mándame el comprobante por aquí 🙏${pie()}`;
+  return `Hola ${n} 😊 ¿Cómo estás? Te saluda ${neg}.\n\nCon mucho cariño te recuerdo que tienes un saldo pendiente de *${plata(e.saldo)}*${venc}.${det}${datosPago()}\n\nSi ya pagaste, ignora este mensaje y mándame el comprobante. ¡Muchas gracias! 🙌${pie()}`;
+}
+function msgFiado(c, m, saldo) {
+  return `Hola ${nombre1(c)} 👋 Te escribe ${S.meta.negocio || "la tienda"}.\n\n📝 Quedó anotado tu fiado de hoy por *${plata(m.val)}*${m.desc ? ` (${m.desc})` : ""}.\n💰 Tu saldo total es *${plata(saldo)}*.${m.prom ? `\n📅 Quedamos en que pagas el *${fechaL(m.prom)}*.` : ""}${datosPago()}\n\n¡Gracias por tu compra! 🙌${pie()}`;
+}
+function msgRecibo(c, m, saldo) {
+  return `Hola ${nombre1(c)} 👋 Te escribe ${S.meta.negocio || "la tienda"}.\n\n✅ Recibí tu abono de *${plata(m.val)}*. ¡Gracias!\n${saldo > 0 ? `💰 Tu saldo pendiente es *${plata(saldo)}*.` : saldo < 0 ? `💚 Te queda un saldo a favor de *${plata(-saldo)}*.` : "🎉 *Quedaste a paz y salvo.*"}${pie()}`;
+}
+function cobrar(id) {
+  const c = cliente(id); if (!c) return; recalcular();
+  const e = est(c); if (e.saldo <= 0) { toast(`${c.n} está al día`); return; }
+  let tono = S.ajustes.tono || "amable";
+  openSheet(`<h3>📲 Cobrarle a ${esc(c.n)}</h3>
+    <p class="hint" style="margin:0 0 8px">Debe <b>${plata(e.saldo)}</b> · ${deudaTag(e)}</p>
+    <div class="chips" id="tonos">${TONOS.map(([k, t]) => `<button class="chip ${k === tono ? "on" : ""}" data-t="${k}">${t}</button>`).join("")}</div>
+    <textarea class="in" id="msg" aria-label="Mensaje">${esc(msgCobro(c, tono))}</textarea>
+    <p class="hint" style="font-size:12px;margin:6px 0 0">Puedes cambiar el mensaje antes de enviarlo.${!S.meta.nequi && !S.meta.llave ? ` <a href="#" id="cfgPago" style="color:var(--teal);font-weight:800">Agregar mi Nequi o llave Bre-B</a>` : ""}</p>
+    ${c.tel ? "" : `<label class="fl" for="cTel">Celular de ${esc(nombre1(c))}</label><input class="in" id="cTel" type="tel" inputmode="tel" placeholder="Ej: 300 123 4567">`}
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn wa" data-ok>📲 Enviar por WhatsApp</button></div>`, sh => {
+    sh.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tono = b.dataset.t; S.ajustes.tono = tono; guardar(false); sh.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === b)); sh.querySelector("#msg").value = msgCobro(c, tono); });
+    const cp = sh.querySelector("#cfgPago"); if (cp) cp.onclick = ev => { ev.preventDefault(); datosCobro(() => cobrar(id)); };
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ok]").onclick = () => {
+      const ti = sh.querySelector("#cTel");
+      if (ti) { if (!telWa(ti.value)) { toast("Escribe el celular del cliente"); ti.focus(); return; } c.tel = ti.value.trim(); tocar(c); }
+      const url = `https://wa.me/${telWa(c.tel)}?text=${encodeURIComponent(sh.querySelector("#msg").value)}`;
+      S.cobros[c.id] = Date.now(); guardar(); window.open(url, "_blank", "noopener"); closeSheet(); render(); toast("📨 Cobro enviado");
+    };
+  });
+}
+function estadoCuenta(id) {
+  const c = cliente(id); if (!c) return; recalcular();
+  const e = est(c), abonos = vivos(S.movs).filter(m => m.c === id && m.tipo === "a").sort((a, b) => b.f - a.f).slice(0, 5);
+  const msg = `🧾 *Estado de cuenta · ${S.meta.negocio || "Mi negocio"}*\n👤 ${c.n}\n📅 ${fechaL(hoy())}\n\n${e.pend.length ? `*Pendiente:*\n${detalle(e, 15)}` : "No tienes fiados pendientes."}${abonos.length ? `\n\n*Últimos abonos:*\n${abonos.map(m => `• ${fechaC(m.f)} · ${plata(m.val)}`).join("\n")}` : ""}\n\n${e.saldo > 0 ? `💰 *Saldo pendiente: ${plata(e.saldo)}*` : e.saldo < 0 ? `💚 *Saldo a favor: ${plata(-e.saldo)}*` : "🎉 *Estás a paz y salvo.*"}${e.saldo > 0 ? datosPago() : ""}${pie()}`;
+  const tel = telWa(c.tel);
+  openSheet(`<h3>🧾 Estado de cuenta</h3><p class="hint">Así lo recibe ${esc(c.n)}:</p><textarea class="in" id="ec" style="min-height:220px">${esc(msg)}</textarea>
+    <div class="acts"><button class="btn ghost" data-cp>📋 Copiar</button><button class="btn wa" data-ok>📤 Enviar</button></div><button class="btn ghost wide" style="margin-top:8px" data-x>Volver</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = () => verCliente(id);
+    sh.querySelector("[data-cp]").onclick = async () => { try { await navigator.clipboard.writeText(sh.querySelector("#ec").value); toast("📋 Copiado"); } catch (e) { toast("No se pudo copiar"); } };
+    sh.querySelector("[data-ok]").onclick = () => window.open(`https://wa.me/${tel}?text=${encodeURIComponent(sh.querySelector("#ec").value)}`, "_blank", "noopener");
+  });
+}
+
+// ================= NEGOCIO Y AJUSTES =================
+function cambiarNegocio() {
+  openSheet(`<h3>🏪 Nombre del negocio</h3><p class="hint">Sale en los mensajes de cobro que les mandas a tus clientes.</p><input class="in" id="nN" maxlength="40" value="${esc(S.meta.negocio)}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ok]").onclick = () => { S.meta.negocio = sh.querySelector("#nN").value.trim() || "Mi negocio"; tocar(S.meta); guardar(); closeSheet(); render(); };
+  });
+}
+function datosCobro(despues) {
+  openSheet(`<h3>💳 Datos de cobro</h3><p class="hint">Salen en los mensajes de cobro para que tus clientes te paguen sin tener que preguntar. Déjalos vacíos si solo recibes efectivo.</p>
+    <label class="fl" for="dN">Número de Nequi</label><input class="in" id="dN" inputmode="tel" maxlength="20" value="${esc(S.meta.nequi)}" placeholder="Ej: 300 123 4567">
+    <label class="fl" for="dL">Llave Bre-B</label><input class="in" id="dL" maxlength="60" value="${esc(S.meta.llave)}" placeholder="Ej: @minegocio, tu celular o tu cédula">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = () => typeof despues === "function" ? despues() : closeSheet();
+    sh.querySelector("[data-ok]").onclick = () => { S.meta.nequi = sh.querySelector("#dN").value.trim(); S.meta.llave = sh.querySelector("#dL").value.trim(); tocar(S.meta); guardar(); render(); toast("💳 Datos guardados"); if (typeof despues === "function") despues(); else closeSheet(); };
+  });
+}
+const datosNegocio = () => ({ meta: S.meta, clientes: S.clientes, movs: S.movs, cobros: S.cobros });
+// Une dos copias: por cada cliente o movimiento gana el cambio más reciente
+function mezclar(d) {
+  const une = (a, b) => { const m = new Map(a.map(x => [x.id, x])); (b || []).forEach(x => { const y = m.get(x.id); if (!y || (x.t || 0) > (y.t || 0)) m.set(x.id, x); }); return [...m.values()]; };
+  S.clientes = une(S.clientes, d.clientes); S.movs = une(S.movs, d.movs);
+  S.cobros = Object.assign({}, d.cobros || {}, S.cobros);
+  if (d.meta && (d.meta.t || 0) > (S.meta.t || 0)) S.meta = Object.assign(S.meta, d.meta);
+}
+function exportar() {
+  const data = Object.assign({}, datosNegocio(), { _app: APP, _fecha: new Date().toISOString() });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+  a.download = `dl-fiados-copia-${hoy()}.json`; document.body.appendChild(a); a.click(); a.remove();
+  toast("💾 Copia descargada");
+}
+function importar() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "application/json,.json";
+  i.onchange = async () => {
+    const f = i.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (d._app !== APP || !Array.isArray(d.clientes)) throw 0;
+      if (!(await confirmar("📂 Restaurar copia", `Se unirán los datos de la copia del <b>${esc(new Date(d._fecha).toLocaleDateString("es-CO"))}</b> con los de este celular.`, "Restaurar"))) return;
+      mezclar(d); guardar(); render(); toast("✅ Copia restaurada");
+    } catch (e) { avisar("⚠️ Archivo no válido", "Ese archivo no es una copia de DL FIADOS."); }
+  };
+  i.click();
+}
+async function borrarTodo() {
+  if (!(await confirmar("🗑️ Borrar todo", "Se borran todos los clientes, fiados y abonos <b>de este celular</b>. Tu plan PRO se mantiene" + (S.pro ? " y la copia en la nube no se borra." : "."), "Borrar todo", "red"))) return;
+  clearTimeout(nubeTimer);
+  const pro = S.pro, device = S.device, tema = S.ajustes.tema;
+  S = nuevoEstado(); S.pro = pro; S.device = device; S.ajustes.tema = tema; guardar(false); tab = "inicio"; render(); toast("Datos borrados");
+}
+
+// ================= COPIA EN LA NUBE (PRO) =================
+async function rpc(fn, args) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(args) });
+  const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  return j;
+}
+let subiendo = false;
+async function subir(forzar) {
+  if (!S.pro || subiendo || !navigator.onLine || !S.setup) return false;
+  if (!forzar && !S.nubeSucia) return true;
+  subiendo = true;
+  try {
+    recalcular();
+    const r = await rpc("fiados_respaldo_guardar", { p_codigo: S.pro.codigo, p_dispositivo: S.device, p_data: datosNegocio(), p_negocio: S.meta.negocio || "", p_clientes: CL().length, p_por_cobrar: Math.round(porCobrar()) });
+    if (r && r.ok) { S.nube = { ts: Date.now() }; S.nubeSucia = false; guardar(false); return true; }
+    if (r && r.msg && /no activo/i.test(r.msg)) revisarPro(true);
+    return false;
+  } catch (e) { return false; } finally { subiendo = false; }
+}
+async function bajarNube(silencioso) {
+  if (!S.pro) return;
+  try {
+    const r = await rpc("fiados_respaldo_leer", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (!r || !r.ok) { if (!silencioso) avisar("⚠️ No se pudo", esc((r && r.msg) || "Intenta de nuevo.")); return false; }
+    if (!r.data) { if (!silencioso) avisar("☁️ Copia en la nube", "Todavía no hay una copia guardada con tu código."); return false; }
+    if (!silencioso && !(await confirmar("⬇️ Recuperar de la nube", `Se unen los datos de la copia guardada <b>${hace(r.ts)}</b> con los de este celular. No se pierde nada.`, "Recuperar"))) return false;
+    mezclar(r.data); if (!S.setup) { S.setup = true; } S.nube = { ts: new Date(r.ts).getTime() }; guardar(); render();
+    if (!silencioso) toast("✅ Datos recuperados");
+    return true;
+  } catch (e) { if (!silencioso) avisar("📶 Sin conexión", "Revisa tu internet e intenta de nuevo."); return false; }
+}
+function recuperarConCodigo() {
+  openSheet(`<h3>☁️ Recuperar mis datos</h3><p class="hint">Escribe tu código PRO. Traemos tus clientes, fiados y abonos desde la nube.</p>
+    <input class="in" id="rCod" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn gold" data-ok>Recuperar</button></div>
+    <p class="hint" style="font-size:12px;margin:10px 0 0">¿Perdiste el código? Escríbenos por <a target="_blank" rel="noopener" style="color:var(--teal)" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Perdí mi código PRO y quiero recuperar mis datos.`)}">WhatsApp</a>.</p>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    const b = sh.querySelector("[data-ok]");
+    b.onclick = async () => {
+      b.disabled = true; b.textContent = "…";
+      const ok = await canjearCodigo(sh.querySelector("#rCod").value, true);
+      if (!ok) { if ($("[data-ok]")) { b.disabled = false; b.textContent = "Recuperar"; } return; }
+      const trajo = await bajarNube(true);
+      if (!trajo) { S.setup = true; guardar(); render(); }
+      closeSheet(); render();
+      avisar(trajo ? "✅ ¡Datos recuperados!" : "👑 PRO activado", trajo ? `Ya tienes de nuevo tus ${CL().length} cliente${CL().length === 1 ? "" : "s"} y sus cuentas.` : "No encontramos una copia en la nube con ese código, pero tu PRO ya está activo en este celular.");
+    };
+  });
+}
+
+// ================= TEMA CLARO / OSCURO =================
+function aplicarTema() {
+  const oscuro = S.ajustes.tema ? S.ajustes.tema === "oscuro" : (matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark", oscuro);
+  $("#temaBtn").textContent = oscuro ? "☀️" : "🌙";
+}
+$("#temaBtn").onclick = () => { S.ajustes.tema = document.body.classList.contains("dark") ? "claro" : "oscuro"; guardar(false); aplicarTema(); };
+
+// ================= PLANES Y CÓDIGOS PRO =================
+const urlApp = () => location.origin + location.pathname;
+function pedirPro(msg) {
+  openSheet(`<h3>👑 Función PRO</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,
+    sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
+}
+function abrirPlanes() {
+  const pro = !!S.pro;
+  openSheet(`<h3>👑 Planes de DL FIADOS</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades. Si recuperas un solo fiado, ya se pagó sola.</p>
+    <div class="plans">
+      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👥 Hasta ${CFG.GRATIS.clientes} clientes</li><li>📝 Fiados y abonos</li><li>📲 Cobros por WhatsApp</li><li>🟢🔴 Calificación de pagadores</li><li>📱 Solo en este celular</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ Clientes ilimitados</li><li>☁️ Copia en la nube</li><li>📊 Reportes completos</li><li>✨ Mensajes sin publicidad</li><li>📲 Hasta ${CFG.MAX_CEL} celulares</li></ul></div>
+    </div>
+    ${pro && S.pro.dueno ? `<div class="okbox">👑 <b>Plan ilimitado de DL COMPANY</b> (dueño) activo en este celular.</div>` : pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : ""}
+    ${pro ? "" : `
+    <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
+    <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
+    <div id="pagoBox" style="margin-top:10px"></div>
+    <label class="fl" for="codIn">🎟️ ¿Ya pagaste? Activar membresía</label>
+    <div class="row"><input class="in" id="codIn" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
+    <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:var(--teal)">política de reembolsos</a>.</p>
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      const sel = sh.querySelector("#paisPago");
+      if (sel) { sel.onchange = () => { try { localStorage.setItem("dlfia_pais", sel.value); } catch (e) {} pintarPago(sel.value); }; pintarPago(sel.value); }
+      const b = sh.querySelector("#codBtn");
+      if (b) b.onclick = async () => { b.disabled = true; b.textContent = "…"; const ok = await canjearCodigo(sh.querySelector("#codIn").value); if (!ok && $("#codBtn")) { $("#codBtn").disabled = false; $("#codBtn").textContent = "Activar"; } };
+    });
+}
+function pintarPago(pais) {
+  const box = $("#pagoBox"); if (!box) return;
+  if (pais === "Colombia") {
+    box.innerHTML = `<a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP</a>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
+  } else {
+    box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar te enviamos tu <b>código de activación</b> por WhatsApp o correo. Escríbelo aquí abajo y listo.</p>`;
+    $("#payDodo").onclick = () => {
+      if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_FIADOS&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
+      else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");
+    };
+  }
+}
+async function canjearCodigo(codigo, callado) {
+  codigo = String(codigo || "").toUpperCase().replace(/\s/g, "");
+  if (/^[A-Z0-9]{11}$/.test(codigo)) codigo = codigo.slice(0, 5) + "-" + codigo.slice(5);
+  if (!/^[A-Z0-9]{5}-[A-Z0-9]{6}$/.test(codigo)) { toast("⚠️ El código tiene este formato: XXXXX-XXXXXX"); return false; }
+  if (!navigator.onLine) { toast("📶 Necesitas internet para activar PRO"); return false; }
+  try {
+    const r = await rpc("fiados_canjear", { p_codigo: codigo, p_dispositivo: S.device });
+    if (r && r.ok) {
+      S.pro = { codigo, ts: Date.now(), check: Date.now() }; guardar(false); vibrar([30, 40, 30]);
+      if (callado) return true;
+      closeSheet(); render();
+      const hayNube = await bajarNube(true);
+      if (!hayNube) subir(true);
+      openSheet(`<div style="text-align:center;font-size:56px">👑</div><h3 style="text-align:center">¡Ya tienes DL FIADOS PRO!</h3><p class="hint" style="text-align:center">Clientes ilimitados, reportes completos y tus cuentas guardadas en la nube.${hayNube ? " Ya trajimos tu copia de la nube." : ""}</p><button class="btn wide" data-x>¡Listo!</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+      return true;
+    }
+    toast("❌ " + ((r && r.msg) || "Código no válido."));
+  } catch (e) { toast("⚠️ Sin conexión. Intenta de nuevo."); }
+  return false;
+}
+async function revisarPro(ya) {
+  if (!S.pro || !navigator.onLine) return;
+  if (!ya && Date.now() - (S.pro.check || 0) < 3 * 864e5) return;
+  try {
+    const ok = await rpc("fiados_verificar", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (ok === true) { S.pro.check = Date.now(); guardar(false); }
+    else if (ok === false) { S.pro = null; guardar(false); render(); toast("Tu código PRO ya no está activo en este celular"); }
+  } catch (e) {}
+}
+function revisarRegresoPago() {
+  let ok = false; try { ok = new URLSearchParams(location.search).get("pago") === "ok"; } catch (e) {}
+  if (!ok) return;
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  setTimeout(() => openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+    <p class="hint" style="text-align:center">Te enviaremos tu <b>código de activación</b> de DL FIADOS PRO. Si quieres recibirlo más rápido, escríbenos por WhatsApp.</p>
+    <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}). ¿Me envían mi código de activación?`)}">💬 Pedir mi código por WhatsApp</a>
+    <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; }), 1200);
+}
+$("#plansBtn").onclick = abrirPlanes;
+$("#fPlans").onclick = abrirPlanes;
+
+// ================= PANEL DE ADMINISTRADOR DL COMPANY =================
+// Se abre tocando 5 veces el logo de DL COMPANY (pie de página), con ?admin en el enlace,
+// o desde Más → Panel de administrador (aparece en el celular donde ya entraste una vez).
+let logoTaps = 0, logoT = 0;
+$("#dlfLogo").addEventListener("click", () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; abrirAdmin(); } });
+// Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
+function msgCodigo(c) {
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL FIADOS* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${urlApp()}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+}
+function visita(ev, porDia) {
+  try {
+    if (localStorage.getItem("dl_notrack") === "1") return;
+    const d = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10), k = "dlfv_" + ev + (porDia ? "_" + d : ""), St = porDia ? localStorage : sessionStorage;
+    if (St.getItem(k)) return; St.setItem(k, "1");
+    rpc("anotar_visita", { p_app: "fiados", p_evento: ev }).catch(() => {});
+  } catch (e) {}
+}
+// Si la nota tiene un celular colombiano, el botón Enviar abre el chat de ese cliente
+function telDe(nota) { const d = String(nota || "").replace(/\D/g, ""); const m = d.match(/(?:57)?(3\d{9})/); return m ? "57" + m[1] : ""; }
+function waA(tel, msg) { return `https://wa.me/${tel || ""}?text=${encodeURIComponent(msg)}`; }
+const fCorta = ts => ts ? new Date(ts).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "2-digit" }) : "—";
+const ADMIN_EMAIL = "d.l.company.2026@gmail.com";
+const ADM = { ses: null, vista: "resumen", codigos: null, filtro: "todos", busca: "", nuevos: [] };
+try { ADM.ses = JSON.parse(localStorage.getItem("dlfia_adm_ses")) || null; } catch (e) {}
+const esAdminCel = () => !!ADM.ses || (() => { try { return localStorage.getItem("dlfia_admin") === "1"; } catch (e) { return false; } })();
+function guardarSes(j) {
+  ADM.ses = { token: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, email: (j.user && j.user.email) || ADMIN_EMAIL };
+  try { localStorage.setItem("dlfia_adm_ses", JSON.stringify(ADM.ses)); localStorage.setItem("dlfia_admin", "1"); localStorage.setItem("dl_notrack", "1"); } catch (e) {}
+}
+function borrarSes() { ADM.ses = null; try { localStorage.removeItem("dlfia_adm_ses"); } catch (e) {} }
+async function authPost(grant, body) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(/invalid/i.test(j.error_description || j.msg || j.error || "") ? "Correo o contraseña incorrectos." : (j.error_description || j.msg || "No se pudo ingresar."));
+  return j;
+}
+async function tokenAdmin() {
+  if (!ADM.ses) throw new Error("sesion");
+  if (Date.now() < ADM.ses.exp) return ADM.ses.token;
+  try { guardarSes(await authPost("refresh_token", { refresh_token: ADM.ses.refresh })); return ADM.ses.token; }
+  catch (e) { borrarSes(); loginAdmin("Tu sesión se venció. Ingresa de nuevo."); throw new Error("sesion"); }
+}
+async function admRpc(fn, args) {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify(Object.assign({ p_clave: null }, args || {})) });
+  const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  if (j && j.ok === false && /Clave|Solo/.test(j.msg || "")) { borrarSes(); loginAdmin("Esta cuenta no es administradora de DL COMPANY."); throw new Error("sesion"); }
+  return j;
+}
+// Plan ilimitado del dueño en este celular
+async function activarProDueno() {
+  try {
+    const r = await admRpc("fiados_admin_pro", { p_dispositivo: S.device });
+    if (r && r.ok) { const nuevo = !S.pro || S.pro.codigo !== r.codigo; S.pro = { codigo: r.codigo, ts: Date.now(), check: Date.now(), dueno: true }; guardar(false); if (nuevo) toast("👑 Plan ilimitado de DL COMPANY activo en este celular"); }
+  } catch (e) {}
+}
+function abrirAdmin() {
+  if (TOUR) endTour();
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  $("#adm").classList.add("on"); document.body.style.overflow = "hidden";
+  if (ADM.ses) { pintarAdmin(); activarProDueno(); } else loginAdmin();
+}
+function cerrarAdmin() { $("#adm").classList.remove("on"); document.body.style.overflow = ""; render(); }
+$("#admClose").onclick = cerrarAdmin;
+function loginAdmin(msg) {
+  $("#admTabs").classList.add("hidden"); $("#admSalir").classList.add("hidden");
+  $("#admBody").innerHTML = `<div class="card" style="max-width:420px;margin:24px auto">
+    <img src="dl-company.png" alt="" style="width:86px;height:86px;border-radius:16px;margin:4px auto 10px;display:block">
+    <h3 style="justify-content:center">🔐 Ingreso de administrador</h3>
+    <p class="hint" style="text-align:center">Solo para DL COMPANY -TECHNOLOGY-. Usa el mismo correo y contraseña de tu cuenta de DL COMANDA PRO.</p>
+    ${msg ? `<div class="pend">${esc(msg)}</div>` : ""}
+    <label class="fl" for="amEmail">Correo</label>
+    <input class="in" id="amEmail" type="email" autocomplete="username" inputmode="email" value="${ADMIN_EMAIL}">
+    <label class="fl" for="amPass">Contraseña</label>
+    <div class="row"><input class="in" id="amPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="btn ghost" id="amVer" type="button" style="flex:0 0 52px" aria-label="Ver contraseña">👁️</button></div>
+    <button class="btn wide" id="amBtn" style="margin-top:12px">Ingresar</button>
+    <p class="hint" style="font-size:12px;text-align:center;margin:10px 0 0">¿Olvidaste la contraseña? Cámbiala desde DL COMANDA PRO y úsala aquí.</p></div>`;
+  const e = $("#amEmail"), p = $("#amPass"), b = $("#amBtn");
+  $("#amVer").onclick = () => { p.type = p.type === "password" ? "text" : "password"; };
+  setTimeout(() => p.focus(), 200);
+  const entrar = async () => {
+    if (!e.value.trim() || !p.value) { toast("Escribe tu correo y contraseña"); return; }
+    if (!navigator.onLine) { toast("📶 Necesitas internet"); return; }
+    b.disabled = true; b.textContent = "Ingresando…";
+    try {
+      guardarSes(await authPost("password", { email: e.value.trim().toLowerCase(), password: p.value }));
+      const r = await admRpc("fiados_admin_resumen");
+      ADM.resumen = r; ADM.vista = "resumen";
+      await activarProDueno();
+      pintarAdmin(true); toast("👋 Bienvenido, administrador");
+    } catch (er) { if (er.message !== "sesion") loginAdmin(er.message || "Sin conexión"); }
+  };
+  b.onclick = entrar; p.onkeydown = ev => { if (ev.key === "Enter") entrar(); };
+}
+$("#admSalir").onclick = async () => { if (await confirmar("🚪 Cerrar sesión", "Sales del panel de administrador en este celular. Tu plan ilimitado sigue activo.", "Cerrar sesión")) { borrarSes(); ADM.codigos = null; loginAdmin(); } };
+document.querySelectorAll("#admTabs [data-av]").forEach(b => b.onclick = () => { ADM.vista = b.dataset.av; pintarAdmin(); });
+async function pintarAdmin(yaTengoResumen) {
+  $("#admTabs").classList.remove("hidden"); $("#admSalir").classList.remove("hidden");
+  document.querySelectorAll("#admTabs [data-av]").forEach(b => b.classList.toggle("on", b.dataset.av === ADM.vista));
+  const body = $("#admBody");
+  body.innerHTML = `<p class="hint" style="text-align:center;margin-top:30px">Cargando…</p>`;
+  try {
+    if (ADM.vista === "resumen") { if (!yaTengoResumen || !ADM.resumen) ADM.resumen = await admRpc("fiados_admin_resumen"); body.innerHTML = admResumen(ADM.resumen); }
+    else if (ADM.vista === "codigos") { const r = await admRpc("fiados_codigos_lista"); ADM.codigos = r.codigos || []; body.innerHTML = admCodigos(); }
+    else if (ADM.vista === "visitas") body.innerHTML = `<div class="card">${await visitasHTML()}</div>`;
+    montarAdmin();
+  } catch (e) { if (e.message !== "sesion") body.innerHTML = `<div class="pend">⚠️ ${esc(e.message || "Sin conexión")}. <button class="btn sm" id="admReint">Reintentar</button></div>`; const b = $("#admReint"); if (b) b.onclick = () => pintarAdmin(); }
+}
+const tileA = (n, t, c) => `<div class="kpi ${c || ""}" style="cursor:default"><div class="n" style="font-size:22px">${n}</div><div class="t">${t}</div></div>`;
+function admResumen(r) {
+  const meses = r.por_mes || [], mx = Math.max(1, ...meses.map(m => m.n));
+  const nombreMes = k => new Date(k + "-15T12:00").toLocaleDateString("es-CO", { month: "short", year: "2-digit" });
+  return `<div class="card" style="background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;border:0">
+      <div style="font-size:12.5px;font-weight:800;opacity:.9">💰 Ventas de DL FIADOS PRO (códigos activados)</div>
+      <div style="font-size:30px;font-weight:900;margin:2px 0">${plata(r.activados * CFG.PRECIO_PRO)}</div>
+      <div style="font-size:12.5px;opacity:.9">${r.activados} venta${r.activados === 1 ? "" : "s"} × ${plata(CFG.PRECIO_PRO)} · valor estimado en pesos${r.activados_hoy ? ` · <b>${r.activados_hoy} hoy</b>` : ""}</div>
+    </div>
+    <button class="btn gold wide" id="admNuevo" style="margin-bottom:12px">➕ Generar código para un cliente</button>
+    <div class="kpis">
+      ${tileA(r.codigos, "🎟️ Códigos generados" + (r.generados_hoy ? ` · ${r.generados_hoy} hoy` : ""), "b")}
+      ${tileA(r.activados, "✅ Activados (clientes PRO)", "g")}
+      ${tileA(r.sin_usar, "⏳ Entregados sin activar", r.sin_usar ? "o" : "")}
+      ${tileA(r.anulados, "⛔ Anulados", r.anulados ? "r" : "")}
+      ${tileA(r.celulares, "📲 Celulares con PRO", "b")}
+      ${tileA(`${r.nube}<small style="font-size:12px;color:var(--mid)"> · ${r.nube_7d} activos</small>`, "☁️ Negocios con copia en la nube", "g")}
+    </div>
+    <div class="card"><h3>📅 Activaciones por mes</h3>
+      ${meses.length ? meses.map(m => `<div style="margin:6px 0"><small style="font-weight:800;color:var(--mid)">${nombreMes(m.mes)}</small><b style="float:right">${m.n} · ${plata(m.n * CFG.PRECIO_PRO)}</b><div class="bar"><i style="width:${m.n * 100 / mx}%"></i></div></div>`).join("") : `<p class="hint" style="margin:0">Aún no hay códigos activados. Cuando un cliente active su código aparecerá aquí.</p>`}
+    </div>
+    <div class="card"><h3>🧾 Cómo vender un código</h3>
+      <p class="hint" style="margin:0">1) El cliente te escribe por WhatsApp desde la app. 2) Te paga por <b>Nequi</b> o <b>llave Bre-B</b>. 3) Aquí tocas <b>Generar código</b>, pones su nombre y celular en la nota y tocas <b>Enviar</b>: se abre su chat con el mensaje listo. 4) Él lo escribe en <b>Activar membresía</b>.</p>
+    </div>`;
+}
+function admCodigos() {
+  const q = norm(ADM.busca), f = ADM.filtro;
+  const est = c => !c.activo ? "anulado" : c.primer_uso ? "activado" : "sinusar";
+  const lista = (ADM.codigos || []).filter(c => (f === "todos" || est(c) === f) && (!q || norm(c.codigo + " " + (c.nota || "") + " " + (c.negocio || "")).includes(q)));
+  const n = k => (ADM.codigos || []).filter(c => k === "todos" || est(c) === k).length;
+  return `<div class="card"><h3>➕ Generar códigos</h3>
+      <div class="row"><input class="in" id="gNota" maxlength="80" placeholder="Cliente y celular (ej: Ana 3001234567)"><input class="in" id="gCant" type="number" min="1" max="50" value="1" style="flex:0 0 70px;text-align:center" aria-label="Cantidad"></div>
+      <button class="btn gold wide" id="gBtn" style="margin-top:8px">🎟️ Generar</button>
+      <div id="gOut">${ADM.nuevos.length ? nuevosHTML() : ""}</div>
+    </div>
+    <div class="search"><input class="in" id="cBusca" placeholder="🔎 Buscar por código, cliente o celular" value="${esc(ADM.busca)}"></div>
+    <div class="chips">${[["todos", "Todos"], ["sinusar", "⏳ Sin activar"], ["activado", "✅ Activados"], ["anulado", "⛔ Anulados"]].map(([k, t]) => `<button class="chip ${f === k ? "on" : ""}" data-cf="${k}">${t} · ${n(k)}</button>`).join("")}</div>
+    <div class="card">${lista.length ? lista.map(c => `<div class="li" style="align-items:flex-start">
+        <div class="tx" style="cursor:default"><b style="letter-spacing:1px">${esc(c.codigo)}</b>
+          <small>${esc(c.nota || "sin nota")}</small>
+          <small>${est(c) === "anulado" ? `<span class="tag r">⛔ Anulado</span>` : est(c) === "activado" ? `<span class="tag g">✅ Activado ${fCorta(c.primer_uso)}</span>` : `<span class="tag o">⏳ Sin activar</span>`}<span class="tag k">📲 ${c.usos}/${c.max_dispositivos}</span>${c.nube ? `<span class="tag b">☁️ ${esc(c.negocio || "Nube")} · ${c.clientes} clientes · ${hace(c.actualizado)}</span>` : ""}<span style="font-size:11px">Creado ${fCorta(c.creado)}</span></small>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.nota), msgCodigo(c.codigo))}">📤 Enviar</a>
+            <button class="btn ghost sm" data-cp="${esc(c.codigo)}">📋</button>
+            <button class="btn ghost sm" data-nt="${esc(c.codigo)}" title="Editar nota">✏️</button>
+            ${c.usos ? `<button class="btn ghost sm" data-lib="${esc(c.codigo)}" title="Liberar celulares">♻️ Liberar</button>` : ""}
+            <button class="btn ${c.activo ? "ghost" : ""} sm" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}" ${c.activo ? `style="color:var(--red)"` : ""}>${c.activo ? "⛔ Anular" : "✔ Reactivar"}</button>
+          </div></div></div>`).join("") : `<div class="empty"><div class="big">🎟️</div><p>${ADM.codigos.length ? "No hay códigos con ese filtro." : "Aún no has generado códigos."}</p></div>`}</div>`;
+}
+function nuevosHTML() {
+  return `<div class="okbox" style="margin-top:10px"><b>✅ Códigos nuevos</b> (ya copiados)</div>${ADM.nuevos.map(x => `<div class="li"><div class="tx" style="cursor:default"><b style="letter-spacing:1px;font-size:17px">${x.c}</b><small>${esc(x.nota || "")}</small></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(x.nota), msgCodigo(x.c))}">📤 Enviar</a></div>`).join("")}`;
+}
+function montarAdmin() {
+  const b = $("#admBody"), q = s => b.querySelector(s);
+  if (q("#admNuevo")) q("#admNuevo").onclick = () => { ADM.vista = "codigos"; pintarAdmin().then(() => { const n = $("#gNota"); n && n.focus(); }); };
+  if (q("#gBtn")) q("#gBtn").onclick = async () => {
+    const g = q("#gBtn"), nota = q("#gNota").value.trim();
+    g.disabled = true; g.textContent = "Generando…";
+    try {
+      const r = await admRpc("fiados_generar", { p_cantidad: parseInt(q("#gCant").value) || 1, p_nota: nota });
+      if (!r.ok) { toast(r.msg || "No se pudo"); g.disabled = false; g.textContent = "🎟️ Generar"; return; }
+      ADM.nuevos = r.codigos.map(c => ({ c, nota })); ADM.resumen = null;
+      try { await navigator.clipboard.writeText(r.codigos.join("\n")); } catch (e) {}
+      vibrar(30); await pintarAdmin(); toast("🎟️ Código listo para enviar");
+    } catch (e) { if (e.message !== "sesion") { toast("⚠️ Sin conexión"); g.disabled = false; g.textContent = "🎟️ Generar"; } }
+  };
+  if (q("#cBusca")) { const i = q("#cBusca"); i.oninput = () => { ADM.busca = i.value; const pos = i.selectionStart; $("#admBody").innerHTML = admCodigos(); montarAdmin(); const n = $("#cBusca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  b.querySelectorAll("[data-cf]").forEach(x => x.onclick = () => { ADM.filtro = x.dataset.cf; $("#admBody").innerHTML = admCodigos(); montarAdmin(); });
+  b.querySelectorAll("[data-cp]").forEach(x => x.onclick = async () => { try { await navigator.clipboard.writeText(x.dataset.cp); toast("📋 Copiado"); } catch (e) { toast(x.dataset.cp); } });
+  b.querySelectorAll("[data-nt]").forEach(x => x.onclick = () => {
+    const c = ADM.codigos.find(k => k.codigo === x.dataset.nt);
+    openSheet(`<h3>✏️ Nota de ${esc(c.codigo)}</h3><p class="hint">Nombre y celular del cliente. Si pones el celular, el botón Enviar abre su chat directo.</p><input class="in" id="ntIn" maxlength="80" value="${esc(c.nota || "")}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = async () => { try { await admRpc("fiados_nota", { p_codigo: c.codigo, p_nota: sh.querySelector("#ntIn").value.trim() }); closeSheet(); pintarAdmin(); } catch (e) { toast("No se pudo"); } };
+    });
+  });
+  b.querySelectorAll("[data-lib]").forEach(x => x.onclick = async () => {
+    if (!(await confirmar("♻️ Liberar celulares", `El código <b>${esc(x.dataset.lib)}</b> se podrá activar de nuevo en ${CFG.MAX_CEL} celulares (útil si el cliente cambió de celular).`, "Liberar"))) return;
+    try { const r = await admRpc("fiados_liberar", { p_codigo: x.dataset.lib }); toast(r.ok ? "♻️ Celulares liberados" : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+  b.querySelectorAll("[data-act]").forEach(x => x.onclick = async () => {
+    const [c, a] = x.dataset.act.split("|");
+    if (a === "0" && !(await confirmar("⛔ Anular código", `El cliente con el código <b>${esc(c)}</b> vuelve al plan Gratis y su copia en la nube deja de actualizarse. Úsalo si se reembolsó o se compartió el código.`, "Anular", "red"))) return;
+    try { const r = await admRpc("fiados_desactivar", { p_codigo: c, p_activo: a === "1" }); ADM.resumen = null; toast(r.ok ? (a === "1" ? "✔ Reactivado" : "⛔ Anulado") : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+}
+async function visitasHTML() {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/visitas_resumen`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify({ p_app: "fiados", p_dias: 30 }) });
+  if (!r.ok) return `<div class="pend">No se pudieron cargar las visitas. Revisa tu conexión.</div>`;
+  const data = await r.json(), by = {}, K = ["visitas", "anuncio", "cuenta", "activos"], tot = { visitas: 0, anuncio: 0, cuenta: 0, activos: 0 };
+  (data || []).forEach(x => { (by[x.dia] = by[x.dia] || {})[x.evento] = x.n; if (x.evento in tot) tot[x.evento] += x.n; });
+  const dias = Object.keys(by).sort().reverse(), fd = d => new Date(d + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+  const tile = (n, t) => `<div class="kpi" style="text-align:center;padding:8px 4px;cursor:default"><div class="n" style="font-size:19px">${n}</div><div class="t" style="font-size:11px">${t}</div></div>`;
+  return `<h3>📈 Visitas y registros · 30 días</h3><p class="hint">Tus visitas como administrador no se cuentan. <b>Registros</b> = personas que empezaron su cuaderno de fiados.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px">${tile(tot.visitas, "Visitas")}${tile(tot.anuncio, "De anuncios")}${tile(tot.cuenta, "Registros")}${tile(tot.activos, "Activos")}</div>
+    ${dias.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:center"><thead><tr style="color:var(--mid);font-size:11px"><th style="text-align:left">Día</th><th>Visitas</th><th>Anuncio</th><th>Registros</th><th>Activos</th></tr></thead><tbody>${dias.map(d => `<tr style="border-top:1px solid var(--line)"><td style="text-align:left;padding:6px 0">${fd(d)}</td>${K.map(k => `<td>${by[d][k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="hint">Aún no hay visitas registradas.</p>`}`;
+}
+
+// ================= GUÍA (se activa sola la primera vez) =================
+const GUIAS = {
+  inicio: () => [
+    { big: "📒", t: "¡Bienvenido a DL FIADOS!", p: "Te muestro en un minuto cómo funciona. Empezamos creando tu cuaderno de fiados: no necesitas cuenta ni correo." },
+    { el: "#wNegocio", t: "🏪 El nombre de tu negocio", p: "Por ejemplo <b>Tienda Don Lenin</b>. Sale en los mensajes de cobro que les mandas a tus clientes." },
+    { el: "#wEmpezar", t: "📒 Empieza", p: "Toca aquí para entrar. Después agregas a tus clientes y les anotas lo que te deben." },
+    { el: "#wRecuperar", t: "☁️ ¿Cambiaste de celular?", p: "Si ya tenías <b>DL FIADOS PRO</b>, toca aquí y escribe tu código: traemos tus clientes y cuentas desde la nube." },
+    { el: "#guiaBtn", t: "🧭 La guía siempre a la mano", p: "Cuando quieras volver a ver esta guía, toca <b>🧭 Guía</b> aquí arriba.", fin: "¡Empezar!" }
+  ],
+  app: () => [
+    { big: "🎉", t: "¡Tu cuaderno de fiados está listo!", p: "Ahora te muestro los botones principales." },
+    { el: "#hero", before: () => go("inicio"), t: "💰 Lo que te deben", p: "Aquí ves el total que te deben todos tus clientes. Tócalo para ver la lista." },
+    { el: "#kpis", t: "⏰ Vencido y cobrado", p: "En rojo, la plata que ya pasó la fecha de pago. En verde, lo que has cobrado este mes." },
+    { el: "#quick", t: "⚡ Botones rápidos", p: "<b>Anotar fiado</b> cuando alguien se lleva algo sin pagar, <b>Recibir abono</b> cuando te paga y <b>Nuevo cliente</b>." },
+    { el: "#tabClientes", before: () => go("clientes"), t: "👥 Clientes", p: "Todos tus clientes con lo que deben y su calificación: <b>🟢 buen pagador</b>, <b>🟡 regular</b> o <b>🔴 no fiar</b>. Toca uno para ver su historial." },
+    { el: "#fab", t: "➕ Agregar cliente", p: "Pon su nombre, su celular para cobrarle por WhatsApp y, si quieres, un <b>cupo máximo</b>: la app te avisa si se pasa." },
+    { el: "#tabCobrar", before: () => go("cobrar"), t: "📲 Cobrar", p: "Los que te deben, primero los más atrasados. Con <b>📲 Cobrar</b> se abre su WhatsApp con el mensaje listo, el detalle y tu Nequi o llave Bre-B." },
+    { el: "#tabReportes", before: () => go("reportes"), t: "📊 Reportes", p: "Cuánto fías y cuánto cobras cada mes, quién te debe más y quiénes son tus mejores y peores pagadores." },
+    { el: "#cNube", before: () => go("mas"), t: "☁️ Copia en la nube", p: "Con PRO tus cuentas quedan guardadas en la nube. Si pierdes el celular, no pierdes la plata que te deben." },
+    { el: "#planBar", t: "👑 Planes", p: `Con <b>Gratis</b> llevas hasta ${CFG.GRATIS.clientes} clientes. Con <b>PRO</b> son ilimitados, con copia en la nube, por un pago único de <b>${precioTxt()}</b>.`, fin: "Ver planes", finAct: () => { go("inicio"); abrirPlanes(); } }
+  ]
+};
+// ================= VOZ DE LA GUÍA =================
+// Lee cada paso en voz alta y avanza sola al terminar. Sin voz (silenciada o sin permiso del celular) avanza al ritmo de lectura.
+const GV = { ok: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window, on: true, voz: null, tok: 0, t: null, bloq: false };
+try { GV.on = localStorage.getItem("dlfia_tour_voz") !== "0"; } catch (e) {}
+function elegirVoz() { if (!GV.ok) return; const L = speechSynthesis.getVoices() || []; for (const p of ["es-co", "es-us", "es-419", "es-mx", "es-es", "es"]) { const v = L.find(x => (x.lang || "").replace("_", "-").toLowerCase().startsWith(p)); if (v) { GV.voz = v; return; } } }
+if (GV.ok) { elegirVoz(); try { speechSynthesis.addEventListener("voiceschanged", elegirVoz); } catch (e) {} }
+function guiaCallar() { GV.tok++; clearTimeout(GV.t); try { if (GV.ok) speechSynthesis.cancel(); } catch (e) {} }
+function guiaVoz(s, i, last) {
+  guiaCallar(); const tok = GV.tok;
+  const texto = (s.t + ". " + s.p).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, "").replace(/[›‹·•]/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  const palabras = texto.split(" ").length, bar = document.querySelector("#tour .tbar i");
+  const sig = (ms, barra) => {
+    if (last) return; clearTimeout(GV.t);
+    if (bar && barra) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; }
+    GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i) { TOUR.i++; showStep(); } }, ms);
+  };
+  const porLectura = () => sig(Math.max(4000, palabras * 280 + 1500), true);
+  if (!GV.ok || !GV.on) { porLectura(); return; }
+  let empezo = false;
+  try {
+    const u = new SpeechSynthesisUtterance(texto); u.lang = GV.voz ? GV.voz.lang : "es-CO"; if (GV.voz) u.voice = GV.voz; u.rate = 1.02;
+    u.onstart = () => { if (tok !== GV.tok) return; empezo = true; const ms = palabras * 400 + 1200; if (bar) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; } clearTimeout(GV.t); GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i && !last) { TOUR.i++; showStep(); } }, palabras * 520 + 6000); };
+    u.onend = () => { if (tok === GV.tok && empezo) sig(900); };
+    u.onerror = e => { if (tok !== GV.tok || empezo) return; if (e && e.error === "not-allowed") GV.bloq = true; porLectura(); };
+    speechSynthesis.speak(u);
+  } catch (e) { porLectura(); return; }
+  setTimeout(() => { if (tok === GV.tok && !empezo) { GV.bloq = true; porLectura(); } }, 1800);
+}
+// El celular solo deja hablar después de un toque: al primer toque se lee el paso actual
+document.addEventListener("pointerdown", () => { if (!GV.bloq || !TOUR) return; GV.bloq = false; const i = TOUR.i; setTimeout(() => { if (TOUR && TOUR.i === i) guiaVoz(TOUR.steps[i], i, i === TOUR.steps.length - 1); }, 60); }, true);
+let TOUR = null;
+const tourVisto = k => { try { return localStorage.getItem("dlfia_tour_" + k) === "1"; } catch (e) { return false; } };
+function startTour(kind) {
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  TOUR = { kind, steps: GUIAS[kind](), i: 0 };
+  $("#tour").classList.add("on"); showStep();
+}
+function endTour() {
+  if (!TOUR) return;
+  try { localStorage.setItem("dlfia_tour_" + TOUR.kind, "1"); } catch (e) {}
+  TOUR = null; $("#tour").classList.remove("on");
+  guiaCallar();
+}
+function showStep() {
+  const { steps, i } = TOUR, s = steps[i], n = steps.length, last = i === n - 1;
+  if (s.before) s.before();
+  const spot = $("#tour .tspot"), tip = $("#tour .ttip");
+  tip.innerHTML = `${GV.ok ? `<button class="tvoz" type="button" data-tv aria-label="${GV.on ? "Silenciar la guía" : "Activar la voz"}">${GV.on ? "🔊" : "🔇"}</button>` : ""}<div class="tstep">Guía · ${i + 1} de ${n}</div>${s.big ? `<div class="big">${s.big}</div>` : ""}<h5>${s.t}</h5><p>${s.p}</p>
+    <div class="tacts">${last ? "" : `<button class="tskip" type="button" data-ts>Saltar guía</button>`}${i > 0 ? `<button class="tb" type="button" data-tp>‹</button>` : ""}<button class="tb tn" type="button" data-tn>${last ? (s.fin || "¡Listo!") : "Siguiente ›"}</button></div>
+    <div class="tdots">${steps.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>${last ? "" : `<div class="tbar"><i></i></div>`}`;
+  const pintar = () => {
+    const el = s.el && document.querySelector(s.el);
+    if (el && el.offsetParent !== null || (el && getComputedStyle(el).position === "fixed")) {
+      const r = el.getBoundingClientRect(), pad = 6;
+      Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+      spot.classList.remove("none");
+      const abajo = r.bottom + 14, alto = tip.offsetHeight || 200;
+      tip.style.top = (abajo + alto < innerHeight - 10 ? abajo : Math.max(10, r.top - alto - 14)) + "px";
+    } else { spot.classList.add("none"); spot.removeAttribute("style"); tip.style.top = Math.max(20, (innerHeight - (tip.offsetHeight || 220)) / 2) + "px"; }
+  };
+  const el = s.el && document.querySelector(s.el);
+  if (el && getComputedStyle(el).position !== "fixed" && !el.closest("header")) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: "center" }); }
+  pintar(); setTimeout(pintar, 350);
+  tip.querySelector("[data-tn]").onclick = () => { if (last) { const f = s.finAct, k = TOUR.kind; endTour(); if (f) setTimeout(f, 200); } else { TOUR.i++; showStep(); } };
+  const tp = tip.querySelector("[data-tp]"); if (tp) tp.onclick = () => { TOUR.i--; showStep(); };
+  const ts = tip.querySelector("[data-ts]"); if (ts) ts.onclick = endTour;
+  const tv = tip.querySelector("[data-tv]"); if (tv) tv.onclick = () => { GV.on = !GV.on; try { localStorage.setItem("dlfia_tour_voz", GV.on ? "1" : "0"); } catch (e) {} showStep(); };
+  guiaVoz(s, i, last);
+}
+addEventListener("resize", () => { if (TOUR) showStep(); });
+$("#guiaBtn").onclick = () => { if (!TOUR) startTour(S.setup ? "app" : "inicio"); };
+
+// ================= INSTALAR APP =================
+let deferredInstall = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("#fInstall").classList.remove("hidden"); const a = $("#aInstall"); if (a) { a.classList.remove("hidden"); a.onclick = instalar; } });
+async function instalar() { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; $("#fInstall").classList.add("hidden"); const a = $("#aInstall"); if (a) a.classList.add("hidden"); }
+$("#fInstall").onclick = instalar;
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// ================= INICIO =================
+cargar();
+$("#year").textContent = new Date().getFullYear();
+render();
+addEventListener("visibilitychange", () => { if (document.hidden) { if (S.pro && S.nubeSucia) { clearTimeout(nubeTimer); subir(); } return; } if (S.setup && !$("#scrim").classList.contains("on") && !TOUR) render(); });
+(() => {
+  let adm = false; try { adm = new URLSearchParams(location.search).has("admin"); } catch (e) {}
+  if (adm) { try { history.replaceState(null, "", location.pathname); } catch (e) {} setTimeout(abrirAdmin, 300); return; }
+  setTimeout(() => {
+    if (TOUR || $("#scrim").classList.contains("on")) return;
+    if (!S.setup && !tourVisto("inicio")) startTour("inicio");
+    else if (S.setup && !tourVisto("app")) startTour("app");
+  }, 900);
+})();
+setTimeout(() => revisarPro(), 2500);
+setTimeout(() => { if (S.pro && S.nubeSucia) subir(); }, 4000);
+revisarRegresoPago();
+visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
+</script>
+</body>
+</html>
