@@ -241,9 +241,10 @@ textarea.in{min-height:150px;resize:vertical;line-height:1.4;font-size:14px}
 <body>
 <header class="top">
   <div class="topin">
-    <img src="icon-192.png" alt="">
+    <img src="icon-192.png" alt="" id="topLogo">
     <div class="brand"><b>DL FIADOS</b><small id="negTxt">Cobra lo que te deben</small></div>
     <button class="hpill" id="guiaBtn" type="button" aria-label="Ver la guía">🧭 Guía</button>
+    <button class="hpill ic hidden" id="admBtn" type="button" aria-label="Panel de administrador">🛠️</button>
     <button class="hpill ic" id="temaBtn" type="button" aria-label="Cambiar tema">🌙</button>
   </div>
 </header>
@@ -271,7 +272,7 @@ textarea.in{min-height:150px;resize:vertical;line-height:1.4;font-size:14px}
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a><a href="https://dl-company-technology.github.io/DL---Despensa/" target="_blank" rel="noopener">DL DESPENSA</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL FIADOS v1.0 · Cobra lo que te deben © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL FIADOS v1.1 · Cobra lo que te deben © <span id="year">2026</span></p>
 </footer>
 
 <nav class="tabs" id="tabs"><div class="in2">
@@ -596,7 +597,7 @@ function vistaMas() {
     <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Necesito ayuda con ${APP}`)}">💬 Soporte por WhatsApp</a>
     <button class="btn ghost wide sm" id="aBorrar" style="color:var(--red)">🗑️ Borrar todos los datos de este celular</button>
   </div>
-  ${esAdminCel() ? `<button class="btn wide" id="aAdmin" style="background:#1f2937;margin-bottom:12px">🛠️ Panel de administrador</button>` : `<button class="btn ghost wide sm" id="aAdmin" style="margin-bottom:12px;opacity:.8">🔐 Acceso administrador DL COMPANY</button>`}`;
+  ${esAdminCel() ? `<button class="btn wide" id="aAdmin" style="background:#1f2937;margin-bottom:12px">🛠️ Panel de administrador</button>` : ""}`;
 }
 
 // ================= EVENTOS =================
@@ -1026,7 +1027,13 @@ $("#fPlans").onclick = abrirPlanes;
 // Se abre tocando 5 veces el logo de DL COMPANY (pie de página), con ?admin en el enlace,
 // o desde Más → Panel de administrador (aparece en el celular donde ya entraste una vez).
 let logoTaps = 0, logoT = 0;
-$("#dlfLogo").addEventListener("click", () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; abrirAdmin(); } });
+// Entrada secreta: 5 toques seguidos al logo de DL FIADOS (encabezado) o al de DL COMPANY (pie de página)
+const tapsLogo = () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; abrirAdmin(); } };
+$("#dlfLogo").addEventListener("click", tapsLogo);
+$("#topLogo").addEventListener("click", tapsLogo);
+// Botón 🛠️ del encabezado: solo aparece en el celular donde el administrador ya ingresó
+function pintarAdmBtn() { $("#admBtn").classList.toggle("hidden", !esAdminCel()); }
+$("#admBtn").onclick = () => abrirAdmin();
 // Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
 function msgCodigo(c) {
   return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL FIADOS* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${urlApp()}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
@@ -1085,7 +1092,7 @@ function abrirAdmin() {
   $("#adm").classList.add("on"); document.body.style.overflow = "hidden";
   if (ADM.ses) { pintarAdmin(); activarProDueno(); } else loginAdmin();
 }
-function cerrarAdmin() { $("#adm").classList.remove("on"); document.body.style.overflow = ""; render(); }
+function cerrarAdmin() { $("#adm").classList.remove("on"); document.body.style.overflow = ""; render(); pintarAdmBtn(); }
 $("#admClose").onclick = cerrarAdmin;
 function loginAdmin(msg) {
   $("#admTabs").classList.add("hidden"); $("#admSalir").classList.add("hidden");
@@ -1112,7 +1119,7 @@ function loginAdmin(msg) {
       const r = await admRpc("fiados_admin_resumen");
       ADM.resumen = r; ADM.vista = "resumen";
       await activarProDueno();
-      pintarAdmin(true); toast("👋 Bienvenido, administrador");
+      pintarAdmin(true); pintarAdmBtn(); toast("👋 Bienvenido, administrador");
     } catch (er) { if (er.message !== "sesion") loginAdmin(er.message || "Sin conexión"); }
   };
   b.onclick = entrar; p.onkeydown = ev => { if (ev.key === "Enter") entrar(); };
@@ -1335,6 +1342,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") addEventList
 cargar();
 $("#year").textContent = new Date().getFullYear();
 render();
+pintarAdmBtn();
 addEventListener("visibilitychange", () => { if (document.hidden) { if (S.pro && S.nubeSucia) { clearTimeout(nubeTimer); subir(); } return; } if (S.setup && !$("#scrim").classList.contains("on") && !TOUR) render(); });
 (() => {
   let adm = false; try { adm = new URLSearchParams(location.search).has("admin"); } catch (e) {}
