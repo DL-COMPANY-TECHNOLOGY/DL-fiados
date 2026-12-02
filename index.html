@@ -234,6 +234,16 @@ textarea.in{min-height:150px;resize:vertical;line-height:1.4;font-size:14px}
 .acts3 .btn span{font-size:21px}
 .cal{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900}
 .cal.g{background:#dcfce7;color:#15803d}.cal.y{background:#fef3c7;color:#a16207}.cal.r{background:#fee2e2;color:#b91c1c}.cal.n{background:var(--in);color:var(--mid);border:1px solid var(--line)}
+.prodbox{margin-top:10px;border:1px dashed var(--line);border-radius:14px;padding:10px}
+.prodhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pchip{position:relative;border:1.5px solid var(--line);background:var(--in);border-radius:12px;padding:7px 4px;text-align:center;font-family:inherit;color:var(--ink);cursor:pointer}
+.pchip b{display:block;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pchip small{display:block;font-size:11px;color:var(--mid);font-weight:800}
+.pchip.on{border-color:var(--teal);background:var(--soft)}
+.pchip i{position:absolute;top:-7px;right:-5px;background:var(--teal);color:#fff;font-style:normal;font-size:11px;font-weight:900;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.pchip.add{border-style:dashed;color:var(--teal)}
+.pchip.add b{color:var(--teal)}
 .lock{position:relative}
 .lock .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--card) 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;border-radius:0 0 20px 20px}
 </style>
@@ -272,7 +282,7 @@ textarea.in{min-height:150px;resize:vertical;line-height:1.4;font-size:14px}
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a><a href="https://dl-company-technology.github.io/DL---Despensa/" target="_blank" rel="noopener">DL DESPENSA</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL FIADOS v1.1 · Cobra lo que te deben © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL FIADOS v1.2 · Cobra lo que te deben © <span id="year">2026</span></p>
 </footer>
 
 <nav class="tabs" id="tabs"><div class="in2">
@@ -303,7 +313,7 @@ const CFG = {
   PRECIO_USD: 6,         // Resto de Latinoamérica (dólares, pago único)
   // Enlace de pago de Dodo Payments para "DL FIADOS PRO". Si está vacío, el botón abre WhatsApp.
   DODO_LINK: "",
-  GRATIS: { clientes: 10 },
+  GRATIS: { clientes: 10, productos: 8 },
   MAX_CEL: 3
 };
 const APP = "DL FIADOS";
@@ -343,7 +353,7 @@ const KEY = "dlfiados_v1";
 let S = null;
 function nuevoEstado() {
   return { v: 1, setup: false, device: "df-" + uid() + uid(), meta: { negocio: "", nequi: "", llave: "", t: 0 },
-    clientes: [], movs: [], cobros: {}, pro: null, nube: null, ajustes: { tema: "", tono: "amable" } };
+    clientes: [], movs: [], productos: [], cobros: {}, pro: null, nube: null, ajustes: { tema: "", tono: "amable", aviso: false } };
 }
 function cargar() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
@@ -356,10 +366,12 @@ function cargar() {
 let nubeTimer = null;
 function guardar(subirNube) {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); }
+  if (S.ajustes && S.ajustes.aviso) guardarResumenAviso();
   if (subirNube !== false && S.pro) { S.nubeSucia = true; clearTimeout(nubeTimer); nubeTimer = setTimeout(subir, 4000); }
 }
 const vivos = arr => arr.filter(x => !x.x);
 const CL = () => vivos(S.clientes);
+const PR = () => vivos(S.productos || []).sort((a, b) => (b.u || 0) - (a.u || 0) || a.n.localeCompare(b.n));
 const cliente = id => S.clientes.find(c => c.id === id);
 function tocar(o) { o.t = Date.now(); return o; }
 const esPro = () => !!S.pro;
@@ -526,6 +538,7 @@ function vistaInicio() {
   ${CL().length ? `<div class="card" id="cHoy"><h3>📲 Para cobrar hoy <button class="more" data-go="cobrar">Ver todos ›</button></h3>
     ${hoyL.length ? hoyL.slice(0, 5).map(c => `<div class="li"><div class="em av">${inicial(c.n)}</div><div class="tx" data-cli="${c.id}"><b>${esc(c.n)} · ${plata(est(c).saldo)}</b><small>${deudaTag(est(c))}${S.cobros[c.id] ? ` · recordado ${hace(S.cobros[c.id])}` : ""}</small></div><button class="btn wa sm" data-cobrar="${c.id}">📲 Cobrar</button></div>`).join("")
       : `<p class="hint" style="margin:0">✅ Hoy no tienes cobros vencidos. Cuando alguien se atrase en su fecha de pago aparecerá aquí.</p>`}</div>` : ""}
+  ${!S.ajustes.aviso && !S.ajustes.avisoNo && deudores().length && "Notification" in window ? `<div class="pend" id="bAviso">🔔 <b>¿Te aviso cada día a quién cobrarle?</b> Recibes una notificación con los cobros del día.<div class="row" style="margin-top:8px"><button class="btn sm" id="bAvOn">Activar</button><button class="btn ghost sm" id="bAvNo">Ahora no</button></div></div>` : ""}
   ${ult.length ? `<div class="card"><h3>🕒 Últimos movimientos</h3>${ult.map(m => filaMov(m, true)).join("")}</div>` : ""}
   ${!S.meta.nequi && !S.meta.llave && CL().length ? `<div class="pend">💳 Pon tu <b>Nequi</b> o <b>llave Bre-B</b> para que salgan en los mensajes de cobro. <button class="btn sm" id="eDatos" style="margin-top:6px">Configurar</button></div>` : ""}`;
 }
@@ -586,6 +599,11 @@ function vistaMas() {
   return `<div class="card"><h3>🏪 Mi negocio</h3>
     <button class="btn ghost wide" id="aNeg" style="margin-bottom:8px;justify-content:flex-start">🏪 ${esc(S.meta.negocio || "Mi negocio")}</button>
     <button class="btn ghost wide" id="aDatos" style="justify-content:flex-start">💳 Datos de cobro: ${S.meta.nequi || S.meta.llave ? esc([S.meta.nequi && "Nequi " + S.meta.nequi, S.meta.llave && "Bre-B " + S.meta.llave].filter(Boolean).join(" · ")) : "sin configurar"}</button></div>
+  <div class="card" id="cAviso"><h3>🔔 Aviso diario de cobros</h3>
+    ${S.ajustes.aviso ? `<div class="okbox">✅ Activo. Cada día te avisamos a quién le toca pagar y quién está atrasado.</div><button class="btn ghost wide sm" id="avOff">Desactivar aviso</button>`
+      : `<p class="hint" style="margin:0 0 8px">Recibe cada mañana una notificación con los cobros del día, para que no se te pase ninguno.</p><button class="btn wide" id="avOn">🔔 Activar aviso diario</button>`}</div>
+  <div class="card" id="cProd"><h3>🛒 Mis productos</h3><p class="hint" style="margin:0 0 8px">Guarda lo que más fías con su precio y al anotar un fiado solo los tocas.${esPro() ? "" : ` Gratis: hasta ${CFG.GRATIS.productos}.`}</p>
+    <button class="btn ghost wide" id="aProd">🛒 ${PR().length ? `Ver mis ${PR().length} producto${PR().length === 1 ? "" : "s"}` : "Agregar productos"}</button></div>
   <div class="card" id="cNube"><h3>☁️ Copia en la nube ${pro ? "" : `<span class="tag y" style="margin-left:auto">👑 PRO</span>`}</h3>
     ${pro ? `<div class="okbox">✅ Tus clientes y fiados se guardan solos en la nube. Si pierdes o cambias el celular, los recuperas con tu código.</div>
       <p class="hint" style="font-size:12.5px;margin:4px 0 8px">Última copia: <b>${S.nube && S.nube.ts ? hace(S.nube.ts) : "aún no"}</b></p>
@@ -621,6 +639,11 @@ function montar() {
   if (q("#eDatos")) q("#eDatos").onclick = datosCobro;
   if (q("#busca")) { const i = q("#busca"); i.oninput = () => { busca = i.value; const pos = i.selectionStart; render(); const n = $("#busca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
   if (q("#aNeg")) q("#aNeg").onclick = cambiarNegocio;
+  if (q("#aProd")) q("#aProd").onclick = misProductos;
+  if (q("#avOn")) q("#avOn").onclick = activarAviso;
+  if (q("#avOff")) q("#avOff").onclick = desactivarAviso;
+  if (q("#bAvOn")) q("#bAvOn").onclick = activarAviso;
+  if (q("#bAvNo")) q("#bAvNo").onclick = () => { S.ajustes.avisoNo = true; guardar(false); render(); };
   if (q("#aDatos")) q("#aDatos").onclick = datosCobro;
   if (q("#nSubir")) q("#nSubir").onclick = async () => { const ok = await subir(true); toast(ok ? "☁️ Copia guardada en la nube" : "⚠️ No se pudo. Revisa tu internet"); render(); };
   if (q("#nBajar")) q("#nBajar").onclick = () => bajarNube(false);
@@ -720,6 +743,9 @@ function formMov(tipo, cid) {
     <div id="mAviso"></div>
     <label class="fl" for="mV">${fiar ? "¿Cuánto te quedó debiendo?" : "¿Cuánto abonó?"}</label>
     <input class="in" id="mV" inputmode="numeric" placeholder="$0" style="font-size:22px;font-weight:900">
+    ${fiar ? `<div class="prodbox"><div class="prodhead"><b>🛒 Toca lo que se llevó</b><button class="chip" id="mReset" type="button">↺ Borrar</button></div>
+      <div class="prods" id="mProds"></div>
+      <div class="row hidden" id="mNP" style="margin-top:8px"><input class="in" id="npN" maxlength="30" placeholder="Producto" style="flex:1.4"><input class="in" id="npP" inputmode="numeric" placeholder="Precio" style="flex:1"><button class="btn sm" id="npOk" type="button" style="flex:none">＋</button></div></div>` : ""}
     <div class="chips" style="margin-top:8px">${[1000, 2000, 5000, 10000, 20000, 50000].map(v => `<button class="chip" data-sum="${v}">+${fmt(v)}</button>`).join("")}${fiar ? "" : `<button class="chip" id="mTodo">Todo</button>`}</div>
     <label class="fl" for="mD">${fiar ? "¿Qué se llevó? (opcional)" : "Nota (opcional)"}</label>
     <input class="in" id="mD" maxlength="60" placeholder="${fiar ? "Ej: arroz, aceite y huevos" : "Ej: pagó por Nequi"}">
@@ -736,6 +762,38 @@ function formMov(tipo, cid) {
       if (!fiar && val > e.saldo && e.saldo > 0) box.innerHTML = `<div class="pend">El abono es mayor a lo que debe (${plata(e.saldo)}). La diferencia queda como saldo a favor.</div>`;
     };
     V.oninput = () => { const v = num(V.value); V.value = v ? "$" + fmt(v) : ""; aviso(); };
+    // ---- Productos guardados: cada toque suma el precio y lo anota en "¿Qué se llevó?"
+    let carro = {}, descManual = false;
+    const D = sh.querySelector("#mD"); D.addEventListener("input", () => { descManual = true; });
+    const textoCarro = () => Object.entries(carro).map(([id, q]) => { const p = (S.productos || []).find(x => x.id === id); return p ? (q > 1 ? `${p.n} x${q}` : p.n) : ""; }).filter(Boolean).join(", ");
+    const pintarProds = () => {
+      const box = sh.querySelector("#mProds"); if (!box) return;
+      box.innerHTML = PR().map(p => `<button type="button" class="pchip ${carro[p.id] ? "on" : ""}" data-p="${p.id}">${carro[p.id] ? `<i>${carro[p.id]}</i>` : ""}<b>${esc(p.n)}</b><small>${plata(p.p)}</small></button>`).join("")
+        + `<button type="button" class="pchip add" id="mAddP"><b>＋ Producto</b><small>${PR().length ? "agregar otro" : "guárdalos aquí"}</small></button>`;
+      box.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+        const p = S.productos.find(x => x.id === b.dataset.p); if (!p) return;
+        carro[p.id] = (carro[p.id] || 0) + 1; V.value = "$" + fmt(num(V.value) + num(p.p));
+        if (!descManual) D.value = textoCarro().slice(0, 60);
+        vibrar(8); pintarProds(); aviso();
+      });
+      box.querySelector("#mAddP").onclick = () => {
+        if (!esPro() && PR().length >= CFG.GRATIS.productos) { pedirPro(`El plan Gratis guarda hasta <b>${CFG.GRATIS.productos} productos</b>. Con <b>PRO</b> guardas todos los que quieras.`); return; }
+        const r = sh.querySelector("#mNP"); r.classList.toggle("hidden"); if (!r.classList.contains("hidden")) sh.querySelector("#npN").focus();
+      };
+    };
+    if (fiar) {
+      const npP = sh.querySelector("#npP"); npP.oninput = () => { const v = num(npP.value); npP.value = v ? "$" + fmt(v) : ""; };
+      sh.querySelector("#npOk").onclick = () => {
+        const n = sh.querySelector("#npN").value.trim(), p = Math.round(num(npP.value));
+        if (!n) { toast("Escribe el nombre del producto"); return; } if (p <= 0) { toast("Escribe el precio"); npP.focus(); return; }
+        const ya = PR().find(x => norm(x.n) === norm(n));
+        if (ya) { ya.p = p; tocar(ya); } else S.productos.push(tocar({ id: uid(), n, p, u: 0 }));
+        guardar(); sh.querySelector("#npN").value = ""; npP.value = ""; sh.querySelector("#mNP").classList.add("hidden");
+        toast(`🛒 ${n} guardado`); pintarProds();
+      };
+      sh.querySelector("#mReset").onclick = () => { carro = {}; V.value = ""; if (!descManual) D.value = ""; pintarProds(); aviso(); };
+      pintarProds();
+    }
     if (sC) sC.onchange = () => { if (sC.value === "__nuevo") { formCliente(null, o => formMov("f", o.id)); return; } sel = sC.value; aviso(); };
     sh.querySelectorAll("[data-sum]").forEach(b => b.onclick = () => { V.value = "$" + fmt(num(V.value) + +b.dataset.sum); aviso(); vibrar(8); });
     const todo = sh.querySelector("#mTodo"); if (todo) todo.onclick = () => { const c = sel && cliente(sel); if (!c) { toast("Primero elige el cliente"); return; } V.value = "$" + fmt(est(c).saldo); aviso(); };
@@ -751,6 +809,7 @@ function formMov(tipo, cid) {
       if (fiar) { prom = plazo === -1 ? sh.querySelector("#mF").value : plazo > 0 ? masDias(plazo) : ""; S.ajustes.plazo = plazo; }
       const antes = est(c).saldo;
       const m = tocar({ id: uid(), c: c.id, tipo, val, desc: sh.querySelector("#mD").value.trim(), f: Date.now(), prom });
+      Object.entries(typeof carro === "object" ? carro : {}).forEach(([id, q]) => { const p = (S.productos || []).find(x => x.id === id); if (p) { p.u = (p.u || 0) + q; tocar(p); } });
       S.movs.push(m); guardar(); render(); vibrar([20, 30, 20]);
       const ahora = est(c).saldo;
       const tel = telWa(c.tel), msg = fiar ? msgFiado(c, m, ahora) : msgRecibo(c, m, ahora);
@@ -829,6 +888,103 @@ function estadoCuenta(id) {
   });
 }
 
+// ================= MIS PRODUCTOS =================
+function misProductos() {
+  const lista = PR();
+  openSheet(`<h3>🛒 Mis productos</h3><p class="hint">Al anotar un fiado tocas el producto y se suma solo. Toca uno para cambiar el precio o borrarlo.</p>
+    <div class="row"><input class="in" id="pN" maxlength="30" placeholder="Ej: Arroz libra" style="flex:1.4"><input class="in" id="pP" inputmode="numeric" placeholder="$ Precio" style="flex:1"><button class="btn" id="pOk" style="flex:none">＋</button></div>
+    <div style="margin-top:10px">${lista.length ? lista.map(p => `<div class="li" data-ep="${p.id}"><div class="em av">🛒</div><div class="tx"><b>${esc(p.n)}</b><small>${p.u ? `fiado ${p.u} ${p.u === 1 ? "vez" : "veces"}` : "sin usar todavía"}</small></div><div class="mt">${plata(p.p)}</div></div>`).join("") : `<div class="empty"><div class="big">🛒</div><p>Agrega lo que más fías: arroz, aceite, huevos, gaseosa, cigarrillos…</p></div>`}</div>
+    ${!esPro() ? `<p class="hint" style="font-size:12px">Plan Gratis: ${lista.length} de ${CFG.GRATIS.productos} productos.</p>` : ""}
+    <button class="btn ghost wide" style="margin-top:10px" data-x>Cerrar</button>`, sh => {
+    const pP = sh.querySelector("#pP"); pP.oninput = () => { const v = num(pP.value); pP.value = v ? "$" + fmt(v) : ""; };
+    sh.querySelector("[data-x]").onclick = () => { closeSheet(); render(); };
+    sh.querySelector("#pOk").onclick = () => {
+      const n = sh.querySelector("#pN").value.trim(), p = Math.round(num(pP.value));
+      if (!n) { toast("Escribe el nombre del producto"); return; } if (p <= 0) { toast("Escribe el precio"); pP.focus(); return; }
+      const ya = PR().find(x => norm(x.n) === norm(n));
+      if (ya) { ya.p = p; tocar(ya); }
+      else { if (!esPro() && PR().length >= CFG.GRATIS.productos) { pedirPro(`El plan Gratis guarda hasta <b>${CFG.GRATIS.productos} productos</b>. Con <b>PRO</b> guardas todos los que quieras.`); return; } S.productos.push(tocar({ id: uid(), n, p, u: 0 })); }
+      guardar(); toast(`🛒 ${n} guardado`); misProductos();
+      setTimeout(() => { const i = $("#pN"); if (i) i.focus(); }, 200);
+    };
+    sh.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => editarProducto(b.dataset.ep));
+  });
+}
+function editarProducto(id) {
+  const p = S.productos.find(x => x.id === id); if (!p) return;
+  openSheet(`<h3>🛒 ${esc(p.n)}</h3><label class="fl" for="eN">Nombre</label><input class="in" id="eN" maxlength="30" value="${esc(p.n)}">
+    <label class="fl" for="eP">Precio</label><input class="in" id="eP" inputmode="numeric" value="$${fmt(p.p)}">
+    <div class="acts"><button class="btn ghost" data-x>Volver</button><button class="btn" data-ok>Guardar</button></div>
+    <button class="btn ghost wide sm" data-del style="margin-top:10px;color:var(--red)">🗑️ Borrar producto</button>`, sh => {
+    const eP = sh.querySelector("#eP"); eP.oninput = () => { const v = num(eP.value); eP.value = v ? "$" + fmt(v) : ""; };
+    sh.querySelector("[data-x]").onclick = misProductos;
+    sh.querySelector("[data-ok]").onclick = () => { const n = sh.querySelector("#eN").value.trim(), v = Math.round(num(eP.value)); if (!n || v <= 0) { toast("Revisa el nombre y el precio"); return; } p.n = n; p.p = v; tocar(p); guardar(); misProductos(); };
+    sh.querySelector("[data-del]").onclick = () => { p.x = 1; tocar(p); guardar(); toast("Producto borrado"); misProductos(); };
+  });
+}
+
+// ================= AVISO DIARIO DE COBROS =================
+// La app deja un resumen de los cobros para que el service worker pueda avisar aunque la app esté cerrada.
+const CACHE_DATOS = "dl-fiados-datos";
+let resumenT = null;
+function guardarResumenAviso() {
+  clearTimeout(resumenT);
+  resumenT = setTimeout(async () => {
+    try {
+      if (!("caches" in window)) return;
+      recalcular();
+      const items = deudores().map(c => { const e = est(c); return { n: c.n, saldo: e.saldo, fechas: e.pend.map(x => x.m.prom).filter(Boolean) }; });
+      const c = await caches.open(CACHE_DATOS);
+      await c.put("aviso.json", new Response(JSON.stringify({ on: !!S.ajustes.aviso, neg: S.meta.negocio || "", items }), { headers: { "Content-Type": "application/json" } }));
+    } catch (e) {}
+  }, 500);
+}
+const swListo = () => Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 4000))]);
+function cobrosDeHoy() {
+  return paraCobrar();
+}
+async function activarAviso() {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) { avisar("🔔 Aviso diario", "Este celular o navegador no permite notificaciones. Te mostraremos el resumen de cobros cada vez que abras la app."); S.ajustes.aviso = true; guardar(false); render(); return; }
+  let perm = Notification.permission;
+  if (perm !== "granted") { try { perm = await Notification.requestPermission(); } catch (e) {} }
+  if (perm !== "granted") { avisar("🔕 Notificaciones bloqueadas", "Para recibir el aviso diario, permite las notificaciones de DL FIADOS en los ajustes de tu celular (Ajustes → Apps → DL FIADOS → Notificaciones) y vuelve a intentarlo."); return; }
+  S.ajustes.aviso = true; S.ajustes.avisoNo = false; guardar(false); guardarResumenAviso();
+  let periodico = false;
+  try {
+    const reg = await swListo(); if (!reg) throw 0;
+    if ("periodicSync" in reg) {
+      let ok = true;
+      try { const st = await navigator.permissions.query({ name: "periodic-background-sync" }); ok = st.state === "granted"; } catch (e) {}
+      if (ok) { await reg.periodicSync.register("fiados-aviso", { minInterval: 12 * 3600e3 }); periodico = true; }
+    }
+    const n = cobrosDeHoy();
+    reg.showNotification("🔔 Aviso diario activado", { body: n.length ? `Hoy tienes ${n.length} cobro${n.length === 1 ? "" : "s"} por ${plata(n.reduce((s, c) => s + est(c).saldo, 0))}.` : "Te avisaremos cuando a alguien le toque pagar.", icon: "icon-192.png", badge: "icon-192.png", tag: "fiados-aviso", data: { url: "./?ver=cobrar" } });
+  } catch (e) {}
+  render();
+  avisar("🔔 ¡Aviso activado!", periodico
+    ? "Cada día te llega una notificación con los cobros del día y los atrasados, aunque no abras la app."
+    : `Te mostraremos el resumen de cobros la primera vez que abras la app cada día.${deferredInstall ? " <b>Instala la app</b> en tu celular para recibir el aviso aunque no la abras." : " Para recibirlo con la app cerrada, instálala desde Chrome en Android."}`);
+}
+async function desactivarAviso() {
+  S.ajustes.aviso = false; guardar(false);
+  try { const reg = await swListo(); if (reg && reg.periodicSync) await reg.periodicSync.unregister("fiados-aviso"); const c = await caches.open(CACHE_DATOS); await c.delete("aviso.json"); } catch (e) {}
+  render(); toast("🔕 Aviso desactivado");
+}
+// Resumen dentro de la app: la primera vez que se abre cada día
+function resumenDelDia() {
+  if (!S.setup || !S.ajustes.aviso || S.ajustes.ultResumen === hoy()) return;
+  const n = cobrosDeHoy(); S.ajustes.ultResumen = hoy(); guardar(false);
+  if (!n.length) return;
+  openSheet(`<div style="text-align:center;font-size:46px">☀️</div><h3 style="text-align:center">Cobros de hoy</h3>
+    <p class="hint" style="text-align:center">${n.length} cliente${n.length === 1 ? "" : "s"} · <b>${plata(n.reduce((s, c) => s + est(c).saldo, 0))}</b></p>
+    ${n.slice(0, 6).map(c => `<div class="li"><div class="em av">${inicial(c.n)}</div><div class="tx"><b>${esc(c.n)} · ${plata(est(c).saldo)}</b><small>${deudaTag(est(c))}</small></div><button class="btn wa sm" data-cobrar="${c.id}">📲</button></div>`).join("")}
+    <div class="acts"><button class="btn ghost" data-x>Después</button><button class="btn" data-ir>📲 Ir a cobrar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ir]").onclick = () => { closeSheet(); go("cobrar"); };
+    sh.querySelectorAll("[data-cobrar]").forEach(b => b.onclick = () => cobrar(b.dataset.cobrar));
+  });
+}
+
 // ================= NEGOCIO Y AJUSTES =================
 function cambiarNegocio() {
   openSheet(`<h3>🏪 Nombre del negocio</h3><p class="hint">Sale en los mensajes de cobro que les mandas a tus clientes.</p><input class="in" id="nN" maxlength="40" value="${esc(S.meta.negocio)}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
@@ -845,11 +1001,11 @@ function datosCobro(despues) {
     sh.querySelector("[data-ok]").onclick = () => { S.meta.nequi = sh.querySelector("#dN").value.trim(); S.meta.llave = sh.querySelector("#dL").value.trim(); tocar(S.meta); guardar(); render(); toast("💳 Datos guardados"); if (typeof despues === "function") despues(); else closeSheet(); };
   });
 }
-const datosNegocio = () => ({ meta: S.meta, clientes: S.clientes, movs: S.movs, cobros: S.cobros });
+const datosNegocio = () => ({ meta: S.meta, clientes: S.clientes, movs: S.movs, productos: S.productos || [], cobros: S.cobros });
 // Une dos copias: por cada cliente o movimiento gana el cambio más reciente
 function mezclar(d) {
   const une = (a, b) => { const m = new Map(a.map(x => [x.id, x])); (b || []).forEach(x => { const y = m.get(x.id); if (!y || (x.t || 0) > (y.t || 0)) m.set(x.id, x); }); return [...m.values()]; };
-  S.clientes = une(S.clientes, d.clientes); S.movs = une(S.movs, d.movs);
+  S.clientes = une(S.clientes, d.clientes); S.movs = une(S.movs, d.movs); S.productos = une(S.productos || [], d.productos || []);
   S.cobros = Object.assign({}, d.cobros || {}, S.cobros);
   if (d.meta && (d.meta.t || 0) > (S.meta.t || 0)) S.meta = Object.assign(S.meta, d.meta);
 }
@@ -1255,7 +1411,9 @@ const GUIAS = {
     { el: "#fab", t: "➕ Agregar cliente", p: "Pon su nombre, su celular para cobrarle por WhatsApp y, si quieres, un <b>cupo máximo</b>: la app te avisa si se pasa." },
     { el: "#tabCobrar", before: () => go("cobrar"), t: "📲 Cobrar", p: "Los que te deben, primero los más atrasados. Con <b>📲 Cobrar</b> se abre su WhatsApp con el mensaje listo, el detalle y tu Nequi o llave Bre-B." },
     { el: "#tabReportes", before: () => go("reportes"), t: "📊 Reportes", p: "Cuánto fías y cuánto cobras cada mes, quién te debe más y quiénes son tus mejores y peores pagadores." },
-    { el: "#cNube", before: () => go("mas"), t: "☁️ Copia en la nube", p: "Con PRO tus cuentas quedan guardadas en la nube. Si pierdes el celular, no pierdes la plata que te deben." },
+    { el: "#cProd", before: () => go("mas"), t: "🛒 Mis productos", p: "Guarda lo que más fías con su precio. Al anotar un fiado solo tocas <b>arroz</b>, <b>aceite</b>… y la app suma sola." },
+    { el: "#cAviso", t: "🔔 Aviso diario", p: "Actívalo y cada día te llega una notificación con los cobros del día, para que no se te pase ninguno." },
+    { el: "#cNube", t: "☁️ Copia en la nube", p: "Con PRO tus cuentas quedan guardadas en la nube. Si pierdes el celular, no pierdes la plata que te deben." },
     { el: "#planBar", t: "👑 Planes", p: `Con <b>Gratis</b> llevas hasta ${CFG.GRATIS.clientes} clientes. Con <b>PRO</b> son ilimitados, con copia en la nube, por un pago único de <b>${precioTxt()}</b>.`, fin: "Ver planes", finAct: () => { go("inicio"); abrirPlanes(); } }
   ]
 };
@@ -1343,7 +1501,7 @@ cargar();
 $("#year").textContent = new Date().getFullYear();
 render();
 pintarAdmBtn();
-addEventListener("visibilitychange", () => { if (document.hidden) { if (S.pro && S.nubeSucia) { clearTimeout(nubeTimer); subir(); } return; } if (S.setup && !$("#scrim").classList.contains("on") && !TOUR) render(); });
+addEventListener("visibilitychange", () => { if (document.hidden) { if (S.pro && S.nubeSucia) { clearTimeout(nubeTimer); subir(); } return; } if (S.setup && !$("#scrim").classList.contains("on") && !TOUR) { render(); resumenDelDia(); } });
 (() => {
   let adm = false; try { adm = new URLSearchParams(location.search).has("admin"); } catch (e) {}
   if (adm) { try { history.replaceState(null, "", location.pathname); } catch (e) {} setTimeout(abrirAdmin, 300); return; }
@@ -1355,6 +1513,9 @@ addEventListener("visibilitychange", () => { if (document.hidden) { if (S.pro &&
 })();
 setTimeout(() => revisarPro(), 2500);
 setTimeout(() => { if (S.pro && S.nubeSucia) subir(); }, 4000);
+(() => { let v = ""; try { v = new URLSearchParams(location.search).get("ver") || ""; } catch (e) {} if (v === "cobrar" && S.setup) { tab = "cobrar"; try { history.replaceState(null, "", location.pathname); } catch (e) {} render(); } })();
+if (S.ajustes.aviso) guardarResumenAviso();
+setTimeout(() => { if (!TOUR && !$("#scrim").classList.contains("on")) resumenDelDia(); }, 1500);
 revisarRegresoPago();
 visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
 </script>
