@@ -1133,7 +1133,7 @@ function pintarPago(pais) {
     box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
       <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar te enviamos tu <b>código de activación</b> por WhatsApp o correo. Escríbelo aquí abajo y listo.</p>`;
     $("#payDodo").onclick = () => {
-      if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_FIADOS&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
+      if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_FIADOS&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
       else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");
     };
   }
@@ -1167,14 +1167,57 @@ async function revisarPro(ya) {
     else if (ok === false) { S.pro = null; guardar(false); render(); toast("Tu código PRO ya no está activo en este celular"); }
   } catch (e) {}
 }
+// ===== Pago con tarjeta (Dodo): activación automática =====
+// Antes de pagar se crea una referencia secreta en este celular; Dodo la devuelve a la
+// función de pagos, que crea el código PRO. La app lo pregunta y se activa sola.
+const PAGO_REF_KEY = "dl_pagoref_fiados";
+function borrarPagoRef() { try { localStorage.removeItem(PAGO_REF_KEY); } catch (e) {} }
+function pagoRef(nuevo) {
+  let r = null; try { r = JSON.parse(localStorage.getItem(PAGO_REF_KEY) || "null"); } catch (e) {}
+  if (nuevo && (!r || !r.ref || Date.now() - r.ts > 30 * 864e5)) {
+    const a = new Uint8Array(18); crypto.getRandomValues(a);
+    r = { ref: Array.from(a, b => b.toString(16).padStart(2, "0")).join(""), ts: Date.now() };
+    try { localStorage.setItem(PAGO_REF_KEY, JSON.stringify(r)); } catch (e) {}
+  }
+  return r || { ref: "" };
+}
+let buscandoPago = false;
+async function buscarPagoTarjeta(intentos) {
+  const r = pagoRef(false);
+  if (!r.ref || buscandoPago || !navigator.onLine) return false;
+  if (S.pro || Date.now() - r.ts > 30 * 864e5) { borrarPagoRef(); return false; }
+  buscandoPago = true;
+  try {
+    for (let i = 0; i < (intentos || 1); i++) {
+      if (i) await new Promise(ok => setTimeout(ok, 5000));
+      let j = null; try { j = await rpc("pago_tarjeta_codigo", { p_app: "fiados", p_ref: r.ref }); } catch (e) {}
+      if (j && j.ok && j.codigo) {
+        closeSheet();
+        const ok = await canjearCodigo(j.codigo);
+        if (ok) { borrarPagoRef(); setTimeout(() => toast("💳 Pago recibido · Tu código: " + j.codigo), 2800); }
+        return ok;
+      }
+    }
+  } finally { buscandoPago = false; }
+  return false;
+}
+// Al volver de la página de pago (?pago=ok) o al regresar a la app
 function revisarRegresoPago() {
   let ok = false; try { ok = new URLSearchParams(location.search).get("pago") === "ok"; } catch (e) {}
-  if (!ok) return;
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") buscarPagoTarjeta(3); });
+  if (!ok) { setTimeout(() => buscarPagoTarjeta(1), 2500); return; }
   try { history.replaceState(null, "", location.pathname); } catch (e) {}
-  setTimeout(() => openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
-    <p class="hint" style="text-align:center">Te enviaremos tu <b>código de activación</b> de DL FIADOS PRO. Si quieres recibirlo más rápido, escríbenos por WhatsApp.</p>
-    <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}). ¿Me envían mi código de activación?`)}">💬 Pedir mi código por WhatsApp</a>
-    <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; }), 1200);
+  setTimeout(async () => {
+    openSheet(`<div style="text-align:center;font-size:56px">⏳</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Estamos confirmando tu pago para activar <b>DL FIADOS PRO</b> en este celular. Tarda unos segundos…</p>`, null);
+    if (await buscarPagoTarjeta(14)) return;
+    if (S.pro) { closeSheet(); return; }
+    closeSheet();
+    openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Tu pago aún se está confirmando. <b>DL FIADOS PRO se activará solo</b> en unos minutos cuando vuelvas a abrir la app en este celular. Si no se activa, escríbenos y te ayudamos.</p>
+      <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL FIADOS. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}) y no se activó solo. ¿Me ayudan?`)}">💬 Escribir por WhatsApp</a>
+      <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+  }, 1200);
 }
 $("#plansBtn").onclick = abrirPlanes;
 $("#fPlans").onclick = abrirPlanes;
