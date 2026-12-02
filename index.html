@@ -310,7 +310,7 @@ const CFG = {
   SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
   WHATSAPP: "573218641539",
   PRECIO_PRO: 20000,     // Colombia (pesos, pago único)
-  PRECIO_USD: 6,         // Resto de Latinoamérica (dólares, pago único)
+  PRECIO_USD: 7,         // Resto de Latinoamérica (dólares, pago único)
   // Enlace de pago de Dodo Payments para "DL FIADOS PRO". Si está vacío, el botón abre WhatsApp.
   DODO_LINK: "https://checkout.dodopayments.com/buy/pdt_0Nt0lxMIdytpMQznyVFe6?quantity=1",
   GRATIS: { clientes: 10, productos: 8 },
@@ -1131,7 +1131,7 @@ function pintarPago(pais) {
       <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
   } else {
     box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
-      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar te enviamos tu <b>código de activación</b> por WhatsApp o correo. Escríbelo aquí abajo y listo.</p>`;
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
     $("#payDodo").onclick = () => {
       if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_FIADOS&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
       else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");

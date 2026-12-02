@@ -11,7 +11,7 @@ App de **DL COMPANY -TECHNOLOGY-** para tiendas, emprendedores y vendedores que 
 - **Cobrar:** los que deben, primero los más atrasados. El botón 📲 Cobrar abre el WhatsApp del cliente con el mensaje listo (tono Amable, Recordatorio o Firme, editable), el detalle de lo que debe y el Nequi / llave Bre-B del negocio.
 - **Reportes:** cobrado vs. fiado por mes, los que más deben, mejores pagadores y lista de "no fiar".
 - **Más:** nombre del negocio, datos de cobro (Nequi y llave Bre-B), copia en la nube (PRO), copia en archivo, tema claro/oscuro, soporte.
-- **Planes:** Gratis (hasta 10 clientes; los mensajes llevan "Enviado con DL FIADOS" con el enlace de la app, lo que sirve de publicidad) y PRO (pago único de $20.000 COP en Colombia o US$6 en Latinoamérica: clientes ilimitados, copia automática en la nube, reportes completos, mensajes sin publicidad; código para hasta 3 celulares).
+- **Planes:** Gratis (hasta 10 clientes; los mensajes llevan "Enviado con DL FIADOS" con el enlace de la app, lo que sirve de publicidad) y PRO (pago único de $20.000 COP en Colombia o US$7 en Latinoamérica: clientes ilimitados, copia automática en la nube, reportes completos, mensajes sin publicidad; código para hasta 3 celulares).
 - **Guía** que se activa sola (empieza en la bienvenida, recorre la app y termina en los planes), con voz, y botón 🧭 Guía siempre visible en el encabezado.
 - Funciona sin internet e instalable (PWA). Sin cuenta ni correo.
 
