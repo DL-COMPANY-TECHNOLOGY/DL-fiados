@@ -1,5 +1,5 @@
 // DL FIADOS: funciona sin internet. Sube la versión al publicar cambios.
-const CACHE = "dl-fiados-v1.2.4-aria-apps-descargar";
+const CACHE = "dl-fiados-v1.2.4-aria-apps-descargar-arr";
 const DATOS = "dl-fiados-datos"; // resumen de cobros que deja la app para el aviso diario
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dl-company.png", "legal.html"];
 self.addEventListener("install", e => {

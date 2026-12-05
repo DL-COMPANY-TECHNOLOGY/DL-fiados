@@ -1596,11 +1596,46 @@ setTimeout(() => { if (S.pro && S.nubeSucia) subir(); }, 4000);
 (() => { let v = ""; try { v = new URLSearchParams(location.search).get("ver") || ""; } catch (e) {} if (v === "cobrar" && S.setup) { tab = "cobrar"; try { history.replaceState(null, "", location.pathname); } catch (e) {} render(); } })();
 if (S.ajustes.aviso) guardarResumenAviso();
 setTimeout(() => { if (!TOUR && !$("#scrim").classList.contains("on")) resumenDelDia(); }, 1500);
+// ================= ARIA: arranque guiado (primeros pasos y resumen de la cartera) =================
+window.DL_ARRANQUE = function () {
+  if (!S || !S.setup || TOUR) return null;
+  recalcular();
+  const movs = vivos(S.movs);
+  const pasos = [
+    { id: "cobro", t: "Pon tu Nequi o llave Bre-B para cobrar", hecho: !!(S.meta.nequi || S.meta.llave), irTexto: "Poner mis datos de cobro", ir: () => datosCobro(),
+      ayuda: "Tu número de *Nequi* o tu *llave Bre-B* sale en cada mensaje de cobro, así el cliente te paga de una sin preguntarte. Si solo recibes efectivo, puedes saltarte este paso." },
+    { id: "clientes", t: "Agrega a los clientes que te deben", hecho: CL().length >= 3, irTexto: "Agregar un cliente", ir: () => formCliente(),
+      ayuda: "Pasa el cuaderno a la app: nombre y WhatsApp de cada cliente. Con el WhatsApp le cobras en un toque." + (CL().length && CL().length < 3 ? "\n\nVas con *" + CL().length + "* de 3." : "") },
+    { id: "fiado", t: "Anota un fiado con fecha de pago", hecho: movs.some(m => m.tipo === "f" && m.prom), irTexto: "Anotar un fiado", ir: () => formMov("f"),
+      ayuda: "Anota lo que se llevó (toca los productos o escribe el valor) y *cuándo te va a pagar*. Con la fecha la app sabe quién está vencido y te avisa el día del cobro." },
+    { id: "whatsapp", t: "Cóbrale a alguien por WhatsApp", hecho: Object.keys(S.cobros || {}).length > 0, irTexto: "Ir a cobrar", ir: () => go("cobrar"),
+      ayuda: "En *Cobrar* ves quién está vencido o paga hoy. Tocas *Cobrar* y sale el mensaje listo, amable y con tus datos de pago, directo a su WhatsApp. Sin pena y sin cuentas a mano." },
+    { id: "abono", t: "Registra un abono cuando te paguen", hecho: movs.some(m => m.tipo !== "f"), irTexto: "Registrar un abono", ir: () => formMov("a"),
+      ayuda: "Cuando te paguen, así sea una parte, anótalo como *abono*. La app descuenta de lo más viejo, te dice cuánto queda y califica al cliente: 🟢 buen pagador, 🟡 regular o 🔴 no fiar." }
+  ];
+  let resumen = null;
+  if (CL().length) {
+    const pc = paraCobrar(), deb = deudores(), l = [];
+    l.push("💰 Te deben en total: *" + plata(porCobrar()) + "* (" + deb.length + " cliente(s))");
+    if (totVencido()) l.push("⏰ Vencido: *" + plata(totVencido()) + "*");
+    if (pc.length) l.push("📲 Para cobrar hoy: *" + pc.length + "* cliente(s): " + pc.slice(0, 3).map(c => c.n).join(", ") + (pc.length > 3 ? "…" : ""));
+    else if (deb.length) l.push("✅ Nadie vencido ni con pago para hoy.");
+    const rec = sumaMes("a", 0), fia = sumaMes("f", 0);
+    if (rec || fia) l.push("📅 Este mes: fiaste *" + plata(fia) + "* y recuperaste *" + plata(rec) + "*");
+    const malos = CL().filter(c => est(c).cal.k === "r").length;
+    if (malos) l.push("🔴 *" + malos + "* cliente(s) marcados como *no fiar*");
+    const acciones = [];
+    if (pc.length) acciones.push({ t: "📲 Cobrar ahora", ir: () => go("cobrar") });
+    acciones.push({ t: "💵 Registrar un abono", ir: () => formMov("a") });
+    resumen = { texto: l.join("\n"), acciones };
+  }
+  return { titulo: "Recupera tu plata en 5 pasos", que: "cartera", pasos, resumen, avisoResumen: !S.ajustes.aviso };
+};
 revisarRegresoPago();
 visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
 </script>
 <!-- ARIA · asistente de soporte de DL COMPANY (atiende los botones de WhatsApp de la app) -->
 <script>window.DL_CHAT_APP='fiados';</script>
-<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=2" async></script>
+<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=3" async></script>
 </body>
 </html>
